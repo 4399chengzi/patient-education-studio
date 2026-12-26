@@ -1,0 +1,191 @@
+/* 一级导航动态图标：颜色、圆形背景与按压反馈统一走变量，形状与局部动画在图标组件内 */
+
+/* 夜间（默认）配色；白天覆盖写在 theme-light.css */
+.rail {
+  width: var(--rail-width);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: relative;
+  box-sizing: border-box;
+  gap: 0;
+  padding: 0;
+  align-items: stretch;
+  background: #181819;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  --nav-icon: #F5F5F5;
+  --nav-icon-active: #F5F5F5;
+  --nav-icon-bg-hover: rgba(255, 255, 255, 0.07);
+  --nav-icon-bg-active: rgba(255, 255, 255, 0.10);
+  --nav-icon-bg-pressed: rgba(255, 255, 255, 0.14);
+  --nav-divider: rgba(255, 255, 255, 0.12);
+}
+
+/* 顶部独立预留区：不放置任何图标或功能 */
+.rail-top {
+  height: 72px;
+  flex-shrink: 0;
+}
+
+/* 中部主要功能区：占据剩余全部高度，空间不足时独立滚动 */
+.rail-nav {
+  flex: 1 1 0%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.rail-nav::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* 功能图标组：margin-block:auto 在可用空间内动态垂直居中，溢出时自动退化为可滚动 */
+.rail-nav-group {
+  width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  margin-block: auto;
+  gap: 0;
+}
+
+/* 功能入口外层 72×56，内部交互区 44×44 居中，相邻中心间距严格 56px */
+.rail-item {
+  width: 72px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* 底部独立固定区：整体 125px，设置按钮中心距底约 32px */
+.rail-foot {
+  height: 125px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  margin-top: 0;
+  padding: 0 0 4px;
+  box-sizing: border-box;
+}
+
+.rail-foot::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 1px;
+  margin: 0 auto 10px;
+  background: var(--nav-divider);
+}
+
+.rail-btn.nav-icon,
+.rail-btn.nav-icon:hover,
+.rail-btn.nav-icon.active {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--nav-icon);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color 150ms ease, transform 160ms ease;
+}
+
+.rail-btn.nav-icon.active {
+  color: var(--nav-icon-active);
+}
+
+.nav-icon-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  pointer-events: none;
+  transition:
+    background-color 200ms ease,
+    opacity 150ms ease;
+}
+
+.rail-btn.nav-icon:hover .nav-icon-bg {
+  background-color: var(--nav-icon-bg-hover);
+}
+
+.rail-btn.nav-icon:active .nav-icon-bg {
+  background-color: var(--nav-icon-bg-pressed);
+}
+
+.rail-btn.nav-icon.active .nav-icon-bg,
+.rail-btn.nav-icon.active:hover .nav-icon-bg {
+  background-color: var(--nav-icon-bg-active);
+}
+
+/* 画布 32px，可见图形约 21px；悬停不再整体放大，只播图标内部动画 */
+.rail-btn.nav-icon .nav-icon-svg {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: block;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rail-btn.nav-icon:hover,
+.rail-btn.nav-icon:active {
+  transform: none;
+}
+
+.rail-btn.nav-icon:hover .nav-icon-svg {
+  transform: none;
+}
+
+.rail-btn.nav-icon:active .nav-icon-svg {
+  transform: scale(0.92);
+  transition-duration: 90ms;
+}
+
+.rail-btn.nav-icon:focus-visible {
+  outline: 2px solid var(--line-strong);
+  outline-offset: 2px;
+}
+
+.rail-btn.nav-icon:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.rail-tip.rail-tip-floating {
+  position: fixed;
+  opacity: 0;
+  transform: translateY(-50%) translateX(-3px);
+  animation: rail-tip-floating-in 140ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards;
+}
+
+@keyframes rail-tip-floating-in {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+

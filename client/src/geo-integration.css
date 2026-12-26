@@ -1,0 +1,580 @@
+/* 开发管理 · 外部系统集成（GEO 监测系统） */
+.geo-int-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.geo-int-panel .panel-head {
+  margin-bottom: 0;
+}
+
+.geo-int-load-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--bad) 32%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bad) 10%, transparent);
+  color: var(--bad);
+}
+
+.geo-int-load-error > div {
+  flex: 1;
+  min-width: 200px;
+}
+
+.geo-int-load-error strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+
+.geo-int-load-error p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.geo-int-status-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg-raised);
+}
+
+.geo-int-status-card.state-connected {
+  border-color: color-mix(in srgb, var(--ok) 30%, var(--line));
+}
+
+.geo-int-status-card.state-error {
+  border-color: color-mix(in srgb, var(--bad) 32%, var(--line));
+}
+
+.geo-int-status-card.state-expired {
+  border-color: color-mix(in srgb, var(--warn) 32%, var(--line));
+}
+
+.geo-int-status-main {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.geo-int-status-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.geo-int-status-copy strong {
+  display: block;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.geo-int-status-copy p {
+  margin: 3px 0 8px;
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.geo-int-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-panel);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.geo-int-status-badge.state-connected {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 30%, transparent);
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+}
+
+.geo-int-status-badge.state-error {
+  color: var(--bad);
+  border-color: color-mix(in srgb, var(--bad) 30%, transparent);
+  background: color-mix(in srgb, var(--bad) 12%, transparent);
+}
+
+.geo-int-status-badge.state-expired {
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 30%, transparent);
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+}
+
+.geo-int-status-badge.state-syncing {
+  color: var(--blue);
+  border-color: color-mix(in srgb, var(--blue) 30%, transparent);
+  background: color-mix(in srgb, var(--blue) 12%, transparent);
+}
+
+.geo-int-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.geo-int-status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.geo-int-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-raised);
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.geo-int-feedback > svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.geo-int-feedback.is-ok {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 28%, transparent);
+  background: color-mix(in srgb, var(--ok) 10%, transparent);
+}
+
+.geo-int-feedback.is-error {
+  color: var(--bad);
+  border-color: color-mix(in srgb, var(--bad) 28%, transparent);
+  background: color-mix(in srgb, var(--bad) 10%, transparent);
+}
+
+.geo-int-feedback.is-info {
+  color: var(--text-2);
+}
+
+.geo-int-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.geo-int-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg-raised);
+}
+
+.geo-int-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.geo-int-card-head h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.geo-int-card-head span {
+  flex: 1 1 220px;
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.geo-int-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.geo-int-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.geo-int-field > span {
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+#main-content .adm-page .geo-int-field input,
+#main-content .adm-page .geo-int-field select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  min-height: 38px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background-color: var(--bg-panel);
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.4;
+  box-shadow: none;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+#main-content .adm-page .geo-int-field select {
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238e8e91' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 12px 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+#main-content .adm-page .geo-int-field input:focus-visible,
+#main-content .adm-page .geo-int-field select:focus-visible {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 14%, transparent);
+}
+
+#main-content .adm-page .geo-int-field input:disabled,
+#main-content .adm-page .geo-int-field select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.geo-int-credential {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  background: var(--bg-panel);
+}
+
+.geo-int-credential > span {
+  color: var(--text-3);
+  font-size: 11.5px;
+}
+
+.geo-int-credential strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.geo-int-credential small {
+  color: var(--text-3);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.geo-int-credential code,
+.geo-int-kv code,
+.geo-int-env-vars code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-pill);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.geo-int-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.geo-int-dirty {
+  color: var(--warn);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.geo-int-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+
+.geo-int-kv > div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.geo-int-kv > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.geo-int-kv dt {
+  flex: 0 0 auto;
+  min-width: 96px;
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.geo-int-kv dd {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.6;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.geo-int-env-vars {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.geo-int-mapping-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.geo-int-mapping-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-panel);
+}
+
+.geo-int-mapping-list li > svg {
+  flex: 0 0 auto;
+  color: var(--text-3);
+}
+
+.geo-int-mapping-side {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.geo-int-mapping-side small {
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+.geo-int-mapping-side strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.geo-int-mapping-side span {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.geo-int-icon-btn {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+}
+
+.geo-int-icon-btn:hover:not(:disabled) {
+  color: var(--bad);
+  border-color: color-mix(in srgb, var(--bad) 32%, var(--line));
+}
+
+.geo-int-icon-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.geo-int-empty {
+  margin: 0 0 12px;
+  color: var(--text-3);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.geo-int-mapping-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+
+.geo-int-mapping-add .btn {
+  min-height: 38px;
+  white-space: nowrap;
+}
+
+.geo-int-error-text {
+  margin: 8px 0 0;
+  color: var(--bad);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+[data-theme="light"] .geo-int-status-badge.state-connected {
+  background: #ECFDF5;
+}
+
+[data-theme="light"] .geo-int-status-badge.state-error {
+  background: #FEF2F2;
+}
+
+[data-theme="light"] .geo-int-status-badge.state-expired {
+  background: #FFFBEB;
+}
+
+[data-theme="light"] .geo-int-status-badge.state-syncing {
+  background: #EFF6FF;
+}
+
+[data-theme="light"] .geo-int-card,
+[data-theme="light"] .geo-int-status-card {
+  background: #FFFFFF;
+}
+
+[data-theme="light"] .geo-int-credential,
+[data-theme="light"] .geo-int-mapping-list li {
+  background: #F9FAFB;
+}
+
+@media (max-width: 1023px) {
+  .geo-int-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .geo-int-status-card {
+    flex-direction: column;
+  }
+
+  .geo-int-status-main {
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+
+  .geo-int-status-actions {
+    width: 100%;
+  }
+
+  .geo-int-status-actions .btn {
+    flex: 1;
+    min-height: 40px;
+  }
+
+  .geo-int-card-head span {
+    text-align: left;
+    flex-basis: 100%;
+  }
+
+  .geo-int-mapping-add {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .geo-int-mapping-add .btn {
+    width: 100%;
+  }
+
+  .geo-int-mapping-list li {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .geo-int-mapping-list li > svg {
+    display: none;
+  }
+
+  .geo-int-mapping-side {
+    flex: 1 1 100%;
+  }
+
+  .geo-int-kv > div {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .geo-int-kv dd {
+    text-align: left;
+  }
+
+  .geo-int-env-vars {
+    justify-content: flex-start;
+  }
+}

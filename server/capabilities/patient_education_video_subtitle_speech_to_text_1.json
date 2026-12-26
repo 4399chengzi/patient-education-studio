@@ -1,0 +1,27 @@
+{
+  "id": "patient_education_video_subtitle_speech_to_text_1",
+  "pluginKey": "@official-plugins/speech-file-to-text",
+  "pluginVersion": "1.0.15",
+  "name": "患教短视频分镜语音转文字",
+  "description": "将患教短视频每个分镜片段中的人物语音（中文普通话）精准识别为文字，用于生成短字幕。支持 mp3/wav 格式音频文件输入，输出纯文本。",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "audio_file": {
+        "type": "array",
+        "format": "plugin-file-url",
+        "description": "分镜片段音频文件（mp3/wav 格式）",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "audio_file"
+    ]
+  },
+  "formValue": {
+    "audioUrl": "{{input.audio_file}}",
+    "language": "zh"
+  }
+}

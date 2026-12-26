@@ -1,0 +1,112 @@
+/* 剪辑台四区布局：顶栏 / 左素材 / 中播放器 / 右属性 / 下时间线 */
+.editor-workspace.ed-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 680px;
+}
+
+.ed-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ed-topbar-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ed-topbar-title strong {
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ed-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ed-topbar-stat {
+  color: var(--text-4);
+  font-size: 12px;
+}
+
+.ed-main {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 300px;
+  gap: 8px;
+  min-height: 420px;
+  flex: 1 1 auto;
+}
+
+.ed-left,
+.ed-center,
+.ed-right,
+.ed-bottom {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-panel);
+}
+
+.ed-left,
+.ed-right {
+  display: flex;
+  flex-direction: column;
+  max-height: 440px;
+}
+
+.ed-center {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  min-height: 360px;
+  padding: 12px;
+}
+
+.ed-bottom {
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+}
+
+@media (max-width: 1023px) {
+  .ed-main {
+    grid-template-columns: 180px minmax(0, 1fr) 260px;
+  }
+}
+
+@media (max-width: 760px) {
+  .ed-main {
+    display: contents;
+  }
+
+  .ed-center {
+    order: 1;
+    min-height: 240px;
+  }
+
+  .ed-bottom {
+    order: 2;
+  }
+
+  .ed-right {
+    order: 3;
+    max-height: none;
+  }
+
+  .ed-left {
+    order: 4;
+    max-height: none;
+  }
+}

@@ -1,0 +1,282 @@
+/* STEP 04–06 极简画廊/影院与轻量次要操作（渐进式降噪改版） */
+
+/* ---------- 溢出修复：中间创作主容器改为容器查询上下文 ---------- */
+.chat-scroll.has-workflow-stepper .chat-inner.workflow-canvas {
+  container-type: inline-size;
+  container-name: workflow-canvas;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-grid,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-grid,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-card,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-frame,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-caption,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-open,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-card,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-frame,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-caption,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-video,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-open img,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-ref-banner,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-ref-thumb,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-ref-copy {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ---------- STEP 04 / 05 卡片次要操作（MoreActionsMenu） ---------- */
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-caption-actions,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-dialogue-actions {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-card .more-actions-inline-btn,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-card .more-actions-inline-btn,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-card .more-actions-trigger,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-card .more-actions-trigger {
+  color: var(--wf-muted);
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-card .more-actions-inline-btn:hover:not(:disabled),
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-card .more-actions-inline-btn:hover:not(:disabled),
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-card .more-actions-trigger:hover,
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-card .more-actions-trigger:hover {
+  background: var(--wf-soft-2);
+  color: var(--wf-ink);
+}
+
+/* STEP 05 小号版本徽标（与 STEP 04 画廊版本徽标一致） */
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-version {
+  flex: none;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--wf-border-soft);
+  border-radius: 999px;
+  background: var(--wf-soft);
+  color: var(--wf-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-version:hover {
+  border-color: var(--wf-border-hover);
+  background: var(--wf-soft-2);
+  color: var(--wf-ink);
+}
+
+/* ---------- 桌面（>760px）：放大媒体占比、精简文字元信息 ---------- */
+@media (min-width: 761px) {
+  /* STEP 04 画廊卡片：标题行只留标题 + 小号版本徽标，摘要收为单行 */
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-card {
+    gap: 8px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-caption {
+    gap: 4px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-caption-head strong {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-version {
+    height: 22px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-caption-body {
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-caption-body p {
+    font-size: 12.5px;
+    line-height: 1.5;
+    -webkit-line-clamp: 1;
+  }
+
+  /* STEP 05 影院卡片：标题行只留标题 + 小号版本徽标，对白摘要收为单行 */
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-card {
+    gap: 8px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-caption {
+    gap: 4px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-title-row {
+    flex-wrap: nowrap;
+    gap: 6px 8px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-title-row h3 {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-version {
+    height: 22px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-dialogue {
+    align-items: center;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-dialogue-label {
+    margin-top: 0;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-dialogue p {
+    font-size: 12.5px;
+    line-height: 1.5;
+    -webkit-line-clamp: 1;
+  }
+}
+
+/* ---------- STEP 06 交付栏元信息字号再降一档（不改高度/折行布局） ---------- */
+@media (min-width: 1024px) and (min-height: 721px) {
+  .chat-scroll.has-workflow-stepper .workflow-step-card.muse-step06 .muse-delivery-meta {
+    font-size: 11px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.muse-step06 .muse-review-badge {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-version,
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-card .more-actions-inline-btn,
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-card .more-actions-inline-btn,
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-card .more-actions-trigger,
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-card .more-actions-trigger {
+    transition: none;
+  }
+}
+
+/* ---------- STEP 04 / 05 桌面（hover 可用且 >760px）：次要操作悬停/聚焦才收纳显现 ---------- */
+@media (hover: hover) and (min-width: 761px) {
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-card .more-actions-inline,
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-card .more-actions-inline {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(2px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-card:hover .more-actions-inline,
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-card:focus-within .more-actions-inline,
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-card:hover .more-actions-inline,
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-card:focus-within .more-actions-inline {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+@media (hover: hover) and (min-width: 761px) and (prefers-reduced-motion: reduce) {
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-card .more-actions-inline,
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-card .more-actions-inline {
+    transition: none;
+  }
+}
+
+/* ---------- 画廊/视频网格列数改按容器宽度（不再依赖视口断点） ---------- */
+@container workflow-canvas (min-width: 701px) {
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-grid,
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@container workflow-canvas (max-width: 700px) {
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-grid,
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-caption-head,
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-title-row {
+    flex-wrap: wrap;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card .workflow-step-head,
+  .chat-scroll.has-workflow-stepper .workflow-step-card .workflow-step-head-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- 人物参考图横幅：窄容器上下两行（缩略图一行 / 说明 + 按钮一行） ---------- */
+@media (min-width: 761px) {
+  @container workflow-canvas (max-width: 640px) {
+    .chat-scroll.has-workflow-stepper .workflow-step-card .muse-ref-banner {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px 16px;
+    }
+
+    .chat-scroll.has-workflow-stepper .workflow-step-card .muse-ref-thumb {
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+
+    .chat-scroll.has-workflow-stepper .workflow-step-card .muse-ref-copy {
+      grid-column: 1;
+    }
+
+    .chat-scroll.has-workflow-stepper .workflow-step-card .muse-ref-copy p {
+      white-space: normal;
+      word-break: normal;
+      overflow-wrap: anywhere;
+      -webkit-line-clamp: 3;
+    }
+
+    .chat-scroll.has-workflow-stepper .workflow-step-card .muse-ref-action {
+      grid-column: 2;
+      justify-self: end;
+    }
+  }
+
+  @container workflow-canvas (max-width: 420px) {
+    .chat-scroll.has-workflow-stepper .workflow-step-card .muse-ref-banner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .chat-scroll.has-workflow-stepper .workflow-step-card .muse-ref-copy,
+    .chat-scroll.has-workflow-stepper .workflow-step-card .muse-ref-action {
+      grid-column: 1;
+      justify-self: stretch;
+    }
+  }
+
+  /* 减嵌套：人物参考图条由「卡中卡」改为纯色背景 + 底部分隔线 */
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-ref-banner {
+    padding: 0 0 18px;
+    border: 0;
+    border-bottom: 1px solid var(--wf-divider);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  /* 减嵌套：媒体卡内灰底改为卡片纯色背景 */
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-gallery-frame {
+    background: var(--wf-panel);
+  }
+}

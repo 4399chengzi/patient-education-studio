@@ -1,0 +1,125 @@
+/* 设置 › 外观 › 模式：双态滑动胶囊切换器（默认夜间配色，浅色由 [data-theme="light"] 覆盖） */
+.appearance-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 94px;
+  height: 44px;
+  padding: 4px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 999px;
+  background: #242426;
+  transition: background-color 220ms ease;
+}
+
+.appearance-switch-slider {
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  width: 43px;
+  height: 36px;
+  margin-top: -18px;
+  border-radius: 999px;
+  background: #414144;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.24);
+  transform: translateX(0);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+  pointer-events: none;
+}
+
+.appearance-switch.is-dark .appearance-switch-slider {
+  transform: translateX(43px);
+}
+
+.appearance-switch-option {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #929296;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    transform 140ms ease;
+}
+
+.appearance-switch-option:active {
+  transform: scale(0.94);
+}
+
+.appearance-switch-option svg {
+  display: block;
+}
+
+.appearance-switch-option.is-selected {
+  color: #FFFFFF;
+}
+
+.appearance-switch-option:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.55);
+  outline-offset: 2px;
+}
+
+[data-theme="light"] .appearance-switch {
+  background: #F0F1F2;
+}
+
+[data-theme="light"] .appearance-switch-slider {
+  background: #FFFFFF;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.10),
+    0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .appearance-switch-option {
+  color: #85898F;
+}
+
+[data-theme="light"] .appearance-switch-option.is-selected {
+  color: #111112;
+}
+
+[data-theme="light"] .appearance-switch-option:focus-visible {
+  outline-color: rgba(17, 17, 18, 0.45);
+}
+
+/* 全局主题切换的过渡由主要容器承担，避免逐个元素加 transition */
+html,
+body,
+.app-shell,
+.main-chat,
+.muse-settings-shell,
+.muse-settings-card {
+  transition:
+    background-color 240ms ease,
+    color 240ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .appearance-switch,
+  .appearance-switch-slider,
+  .appearance-switch-option {
+    transition: none;
+  }
+
+  html,
+  body,
+  .app-shell,
+  .main-chat,
+  .muse-settings-shell,
+  .muse-settings-card {
+    transition: none;
+  }
+}

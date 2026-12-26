@@ -1,0 +1,34 @@
+{
+  "id": "feishu_doubao_precheck_semantic",
+  "pluginKey": "@official-plugins/ai-text-to-json",
+  "pluginVersion": "1.0.26",
+  "name": "飞书豆包医学语义复核",
+  "description": "用于剧本与分镜的医学合规语义复核，基于飞书内置豆包大模型对文本进行医学合规性审查并输出结构化复核结果。",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "完整系统提示词与待复核 JSON 内容，运行时传入"
+      }
+    },
+    "required": [
+      "text"
+    ]
+  },
+  "formValue": {
+    "prompt": "{{input.text}}",
+    "jsonStructure": [
+      {
+        "name": "findings",
+        "paramDescription": "医学合规复核发现的风险项列表；没有新增风险时返回空数组。items schema: {segmentId: string(片段ID), original: string(原文逐字子串), level: string(风险等级，取值为 high 或 medium), category: string(风险分类，取值为 absolute/verification/disclaimer/medication), reason: string(风险原因说明), suggestion: string(合规改写建议)}",
+        "paramType": "Array"
+      }
+    ],
+    "modelID": "2015",
+    "modelParams": {
+      "maxTokens": 4096,
+      "temperature": 0.1
+    }
+  }
+}

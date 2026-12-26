@@ -1,0 +1,44 @@
+{
+  "id": "feishu_doubao_patient_expression",
+  "pluginKey": "@official-plugins/ai-text-to-json",
+  "pluginVersion": "1.0.26",
+  "name": "飞书豆包患者表达生成",
+  "description": "将内部传播诉求转化为面向患者的合规表达，使用飞书内置豆包大模型进行结构化输出。",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "完整系统提示词与待处理 JSON 内容"
+      }
+    },
+    "required": [
+      "text"
+    ]
+  },
+  "formValue": {
+    "prompt": "{{input.text}}",
+    "jsonStructure": [
+      {
+        "name": "message",
+        "paramDescription": "不超过 200 字的面向患者表达，不可用时为空字符串",
+        "paramType": "String"
+      },
+      {
+        "name": "status",
+        "paramDescription": "状态，取值 suggested/needs_confirmation/not_allowed",
+        "paramType": "String"
+      },
+      {
+        "name": "note",
+        "paramDescription": "说明信息",
+        "paramType": "String"
+      }
+    ],
+    "modelID": "2015",
+    "modelParams": {
+      "maxTokens": 1200,
+      "temperature": 0.2
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "feishu_doubao_merge_suggestions",
+  "pluginKey": "@official-plugins/ai-text-to-json",
+  "pluginVersion": "1.0.26",
+  "name": "飞书豆包信息点合并建议",
+  "description": "使用飞书内置豆包大模型，识别可合并的重复核心传播信息点，输出合并建议列表。",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "完整系统提示词与信息点列表 JSON 文本"
+      }
+    },
+    "required": [
+      "text"
+    ]
+  },
+  "formValue": {
+    "prompt": "{{input.text}}",
+    "jsonStructure": [
+      {
+        "name": "suggestions",
+        "paramType": "Array",
+        "paramDescription": "可合并的重复信息点建议列表，没有重复时返回空数组。items schema: {ids: Array<string>(待合并信息点ID列表，至少2个), mergedText: string(合并后表达，不超过300字), reason: string(合并理由)}"
+      }
+    ],
+    "modelID": "2015",
+    "modelParams": {
+      "maxTokens": 1200,
+      "temperature": 0.1
+    }
+  }
+}

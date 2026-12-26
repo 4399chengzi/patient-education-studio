@@ -1,0 +1,39 @@
+{
+  "id": "feishu_doubao_optimize_message",
+  "pluginKey": "@official-plugins/ai-text-to-json",
+  "pluginVersion": "1.0.26",
+  "name": "飞书豆包信息点优化",
+  "description": "使用飞书内置豆包大模型，优化单条核心传播信息点的患者表达，输出优化后的文本及优化说明。",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "完整系统提示词与待优化内容"
+      }
+    },
+    "required": [
+      "text"
+    ]
+  },
+  "formValue": {
+    "prompt": "{{input.text}}",
+    "jsonStructure": [
+      {
+        "name": "text",
+        "paramType": "String",
+        "paramDescription": "不超过300字的优化表达"
+      },
+      {
+        "name": "note",
+        "paramType": "String",
+        "paramDescription": "一句话说明优化点"
+      }
+    ],
+    "modelID": "2015",
+    "modelParams": {
+      "maxTokens": 700,
+      "temperature": 0.2
+    }
+  }
+}

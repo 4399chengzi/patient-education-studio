@@ -1,0 +1,331 @@
+/* GEO 看板指标（只读） */
+.geo-dash-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.geo-dash-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.geo-dash-refresh {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-raised);
+  color: var(--text);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.geo-dash-refresh:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--text) 6%, var(--bg-raised));
+}
+
+.geo-dash-refresh:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.geo-dash-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.geo-dash-tab {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-raised);
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.geo-dash-tab:hover:not(:disabled) {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 5%, var(--bg-raised));
+}
+
+.geo-dash-tab.is-active {
+  border-color: color-mix(in srgb, var(--text) 28%, var(--line));
+  background: color-mix(in srgb, var(--text) 10%, var(--bg-raised));
+  color: var(--text);
+  font-weight: 600;
+}
+
+.geo-dash-tab:disabled {
+  cursor: default;
+}
+
+.geo-dash-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.geo-dash-product {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg-raised) 82%, var(--line));
+}
+
+.geo-dash-product-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 12px;
+}
+
+.geo-dash-product-head strong {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.geo-dash-product-head span {
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.geo-dash-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+  gap: 10px;
+}
+
+.geo-dash-metric {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-raised);
+}
+
+.geo-dash-metric span {
+  color: var(--text-2);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.geo-dash-metric strong {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.geo-dash-metric small {
+  color: var(--text-3);
+  font-size: 11.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.geo-dash-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.geo-dash-block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.geo-dash-block-head strong {
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.geo-dash-block-head span {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.geo-dash-trend-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.geo-dash-trend-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 72px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-raised);
+}
+
+.geo-dash-trend-item small {
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+.geo-dash-trend-item strong {
+  color: var(--text);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.geo-dash-opportunities {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.geo-dash-opportunities li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-raised);
+}
+
+.geo-dash-opportunities strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.geo-dash-opportunities span {
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.geo-dash-home-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.geo-dash-home-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-raised);
+}
+
+.geo-dash-home-rank {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.geo-dash-home-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.geo-dash-home-main strong {
+  color: var(--text);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.geo-dash-home-main span {
+  color: var(--text-3);
+  font-size: 11.5px;
+}
+
+.geo-dash-home-side {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: right;
+}
+
+.geo-dash-home-side strong {
+  color: var(--text);
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.geo-dash-home-side span {
+  color: var(--text-3);
+  font-size: 11.5px;
+}
+
+@media (max-width: 760px) {
+  .geo-dash-refresh {
+    margin-left: 0;
+    min-height: 40px;
+  }
+
+  .geo-dash-tab {
+    min-height: 40px;
+  }
+
+  .geo-dash-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .geo-dash-home-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .geo-dash-home-side {
+    flex-basis: 100%;
+    text-align: left;
+    padding-left: 36px;
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "main_chat_multimodal_image_analysis_1",
+  "pluginKey": "@official-plugins/ai-image-understanding",
+  "pluginVersion": "1.0.22",
+  "name": "主聊天多模态图片分析",
+  "description": "用于主聊天场景的多模态分析：接收用户上传的单图或多图，结合运行时动态传入的提示词（包含用户本轮问题与上传资料正文），对图片内容进行智能识别、描述与问答。",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "images": {
+        "type": "array",
+        "format": "plugin-image-url",
+        "description": "用户上传的待分析图片（支持单图与多图）",
+        "items": {
+          "type": "string"
+        }
+      },
+      "prompt": {
+        "type": "string",
+        "description": "运行时动态传入的提示词，包含用户本轮问题与上传资料的正文内容"
+      }
+    },
+    "required": [
+      "images",
+      "prompt"
+    ]
+  },
+  "formValue": {
+    "images": "{{input.images}}",
+    "modelID": "2015",
+    "modelParams": {
+      "maxTokens": 8192,
+      "temperature": 0.5
+    },
+    "prompt": "{{input.prompt}}"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "feishu_doubao_reference_precheck",
+  "pluginKey": "@official-plugins/ai-text-to-json",
+  "pluginVersion": "1.0.26",
+  "name": "飞书豆包资料合规预审",
+  "description": "使用飞书内置豆包大模型逐份检查参考资料，输出语义复核发现，包括来源与授权评价、分级问题清单及处理建议。",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "完整系统提示词与待检查 JSON 内容"
+      }
+    },
+    "required": [
+      "text"
+    ]
+  },
+  "formValue": {
+    "prompt": "{{input.text}}",
+    "jsonStructure": [
+      {
+        "name": "results",
+        "paramType": "Array",
+        "paramDescription": "资料复核结果列表，items schema: {id: string(资料ID), sourceAssessment: string(来源与授权评价), findings: Array(问题列表，items schema: {level: string(严重等级: high/medium/low), category: string(问题分类: source/evidence/compliance/authorization), message: string(问题说明), quote: string(原文逐字引文), suggestion: string(处理建议)})}"
+      }
+    ],
+    "modelID": "2015",
+    "modelParams": {
+      "maxTokens": 5000,
+      "temperature": 0.1
+    }
+  }
+}

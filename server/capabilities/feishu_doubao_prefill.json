@@ -1,0 +1,104 @@
+{
+  "id": "feishu_doubao_prefill",
+  "pluginKey": "@official-plugins/ai-text-to-json",
+  "pluginVersion": "1.0.26",
+  "name": "飞书豆包创作准备提取",
+  "description": "从创作需求与资料中提取创作准备核心信息，使用飞书内置豆包大模型进行结构化输出。",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "完整系统提示词与待分析数据"
+      }
+    },
+    "required": [
+      "text"
+    ]
+  },
+  "formValue": {
+    "prompt": "{{input.text}}",
+    "jsonStructure": [
+      {
+        "name": "creationType",
+        "paramType": "String",
+        "paramDescription": "创作类型，取值为 product、disease 或空字符串"
+      },
+      {
+        "name": "productName",
+        "paramType": "String",
+        "paramDescription": "产品名称"
+      },
+      {
+        "name": "diseaseArea",
+        "paramType": "String",
+        "paramDescription": "疾病领域"
+      },
+      {
+        "name": "targetAudiences",
+        "paramType": "Array",
+        "paramDescription": "目标受众列表，items schema: {string(受众名称)}"
+      },
+      {
+        "name": "targetAudienceDetail",
+        "paramType": "String",
+        "paramDescription": "目标受众详细描述"
+      },
+      {
+        "name": "educationPurposes",
+        "paramType": "Array",
+        "paramDescription": "教育目的列表，items schema: {string(教育目的)}"
+      },
+      {
+        "name": "educationPurposeOther",
+        "paramType": "String",
+        "paramDescription": "其他教育目的说明"
+      },
+      {
+        "name": "coreMessagePoints",
+        "paramType": "Array",
+        "paramDescription": "核心信息点列表，items schema: {content: string(信息点内容), priority: string(优先级，取值 must/key/suggest)}"
+      },
+      {
+        "name": "patientAction",
+        "paramType": "String",
+        "paramDescription": "患者行动建议"
+      },
+      {
+        "name": "internalCommunicationGoal",
+        "paramType": "String",
+        "paramDescription": "内部沟通目标"
+      },
+      {
+        "name": "patientEducationMessage",
+        "paramType": "String",
+        "paramDescription": "患者教育核心信息"
+      },
+      {
+        "name": "prohibitedContents",
+        "paramType": "Array",
+        "paramDescription": "禁止内容列表，items schema: {string(禁止内容)}"
+      },
+      {
+        "name": "channels",
+        "paramType": "Array",
+        "paramDescription": "传播渠道列表，items schema: {string(渠道名称)}"
+      },
+      {
+        "name": "applicableScenarios",
+        "paramType": "Array",
+        "paramDescription": "适用场景列表，items schema: {string(场景描述)}"
+      },
+      {
+        "name": "suggestedQuestions",
+        "paramType": "Array",
+        "paramDescription": "建议问题列表，items schema: {string(问题内容)}"
+      }
+    ],
+    "modelID": "2015",
+    "modelParams": {
+      "maxTokens": 3200,
+      "temperature": 0.2
+    }
+  }
+}

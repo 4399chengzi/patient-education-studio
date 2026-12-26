@@ -1,0 +1,49 @@
+{
+  "id": "feishu_doubao_patient_insight",
+  "pluginKey": "@official-plugins/ai-text-to-json",
+  "pluginVersion": "1.0.26",
+  "name": "飞书豆包患者需求分析",
+  "description": "患者需求分析智能体，使用飞书内置豆包大模型对患者对话数据进行结构化分析，提取推荐问题、重复问题分组、未匹配核心消息及分析摘要。",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "完整系统提示词与待分析的 JSON 数据"
+      }
+    },
+    "required": [
+      "text"
+    ]
+  },
+  "formValue": {
+    "prompt": "{{input.text}}",
+    "jsonStructure": [
+      {
+        "name": "recommendedQuestions",
+        "paramType": "Array",
+        "paramDescription": "推荐问题列表，items schema: {questionId: string(问题唯一标识), originalQuestion: string(原始问题文本), patientIntent: string(患者意图分类), knowledgeGap: string(患者知识缺口), decisionStage: string(决策阶段), relatedMessageIds: Array<string>(关联消息ID列表), recommendationReason: string(推荐理由), suggestedAngle: string(建议回复角度), requiresAdditionalEvidence: string(是否需要额外证据，原文未给出时写「未知」)}"
+      },
+      {
+        "name": "duplicateGroups",
+        "paramType": "Array",
+        "paramDescription": "重复问题分组列表，items schema: {questionIds: Array<string>(重复问题ID列表), reason: string(判定重复的原因)}"
+      },
+      {
+        "name": "unmatchedCoreMessages",
+        "paramType": "Array",
+        "paramDescription": "未匹配到核心问题的消息内容列表，items schema: string(消息文本)"
+      },
+      {
+        "name": "summary",
+        "paramType": "String",
+        "paramDescription": "患者需求分析整体摘要"
+      }
+    ],
+    "modelID": "2015",
+    "modelParams": {
+      "maxTokens": 3000,
+      "temperature": 0.2
+    }
+  }
+}

@@ -1,0 +1,1113 @@
+/* 审核详情：成片预览 + 制作过程时间线 + 审核决定（阅读流重构） */
+.rvd {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-panel);
+}
+
+.rvd-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rvd-title h2 {
+  margin: 4px 0 6px;
+  font-size: 22px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.rvd-title p {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.rvd-chips,
+.rvs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rvd-chips span,
+.rvs-chips span {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--bg-pill);
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+/* 审核主体：成片与制作过程在左，审核决定常驻右侧，审核人不用滚到底才能操作 */
+.rvd-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 420px);
+  grid-template-areas:
+    "stage side"
+    "story side"
+    "history side";
+  gap: 18px 20px;
+  align-items: start;
+}
+
+.rvd-body:not(.has-aside) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "stage"
+    "story"
+    "history";
+}
+
+.rvd-stage {
+  grid-area: stage;
+}
+
+.rvd-story {
+  grid-area: story;
+  min-width: 0;
+}
+
+.rvd-history {
+  grid-area: history;
+}
+
+.rvd-aside {
+  grid-area: side;
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+}
+
+/* 右栏宽度有限：核对项与决定按钮改回两列，压缩间距，保存按钮贴在可视区底部 */
+.rvd-aside .rdf {
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.rvd-aside .rdf-checks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.rvd-aside .rdf-check {
+  gap: 7px;
+  padding: 8px 10px;
+}
+
+.rvd-aside .rdf-check-text {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.rvd-aside .rdf-decisions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.rvd-aside .rdf-decision {
+  padding: 8px 10px;
+}
+
+.rvd-aside .rdf-decision em {
+  font-size: 11px;
+}
+
+.rvd-aside .rdf-fields textarea {
+  min-height: 52px;
+}
+
+.rvd-aside .rdf-foot {
+  position: sticky;
+  bottom: 0;
+  padding-top: 8px;
+  background: var(--bg-raised);
+}
+
+.rvd-stage {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #000;
+}
+
+.rvd-stage video {
+  display: block;
+  width: 100%;
+  max-height: 54vh;
+  background: #000;
+}
+
+.rvd-note {
+  margin: 0;
+  padding: 34px 20px;
+  background: var(--bg-raised);
+  color: var(--text-3);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* 制作过程时间线 */
+.rvs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rvs-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rvs-head h2 {
+  margin: 4px 0;
+  font-size: 17px;
+}
+
+.rvs-head p {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.rvs-count {
+  flex: none;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--bg-pill);
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.rvs-steps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rvs-step {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.rvs-rail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.rvs-rail::before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+
+.rvs-step:last-child .rvs-rail::before {
+  display: none;
+}
+
+.rvs-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg-raised);
+  color: var(--text-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rvs-step.is-done .rvs-dot {
+  border-color: var(--ok);
+  background: var(--bg-panel);
+  color: var(--ok);
+}
+
+.rvs-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding-bottom: 20px;
+}
+
+.rvs-step-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 3px;
+}
+
+.rvs-step-head h3 {
+  margin: 0 0 2px;
+  font-size: 15px;
+}
+
+.rvs-step-head p {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rvs-badge {
+  flex: none;
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--bg-pill);
+  color: var(--text-2);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.rvs-step.is-empty .rvs-badge {
+  border-style: dashed;
+  color: var(--text-4);
+}
+
+.rvs-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-raised);
+}
+
+.rvs-step.is-empty .rvs-content {
+  border-style: dashed;
+  background: transparent;
+}
+
+.rvs-lead {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.rvs-text {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.rvs-muted {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.rvs-fact {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+
+.rvs-line {
+  margin: 0;
+  padding: 7px 10px;
+  border-left: 3px solid var(--line-strong);
+  border-radius: 0 8px 8px 0;
+  background: var(--bg-panel);
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.rvs-evidence {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.rvs-quote {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-panel);
+}
+
+.rvs-quote strong {
+  font-size: 14px;
+}
+
+.rvs-quote p {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.rvs-facts {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 6px 12px;
+  margin: 0;
+}
+
+.rvs-facts dt {
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+
+.rvs-facts dd {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.rvs-guard {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-panel);
+}
+
+.rvs-guard strong {
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+.rvs-guard ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.rvs-more {
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.rvs-more summary {
+  color: var(--text-3);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.rvs-more ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.rvs-more li {
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.rvs-more li strong {
+  margin-right: 6px;
+}
+
+.rvs-more li span {
+  color: var(--text-3);
+}
+
+.rvs-cast {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rvs-cast li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-panel);
+}
+
+.rvs-cast-name {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.rvs-cast li em {
+  color: var(--text-3);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.rvs-cast li p {
+  margin: 2px 0 0;
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.rvs-scenes,
+.rvs-shots {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rvs-scenes > li,
+.rvs-shots > li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-panel);
+}
+
+.rvs-scene-no,
+.rvs-shot-no {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--bg-pill);
+  color: var(--text-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rvs-scene-body,
+.rvs-shot-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rvs-scene-body > strong,
+.rvs-shot-body > strong {
+  font-size: 13.5px;
+}
+
+.rvs-scene-body > p,
+.rvs-shot-body > p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.rvs-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rvs-lines li {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.rvs-lines em {
+  flex: none;
+  min-width: 44px;
+  color: var(--text-3);
+  font-size: 12.5px;
+  font-style: normal;
+}
+
+.rvs-lines span {
+  color: var(--text-2);
+}
+
+.rvs-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.rvs-media-grid figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #000;
+}
+
+.rvs-media-grid figure img,
+.rvs-media-grid figure video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000;
+}
+
+.rvs-media-grid figcaption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  background: var(--bg-panel);
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.rvs-media-grid figcaption em {
+  color: var(--text-4);
+  font-style: normal;
+}
+
+.rvs-media-grid figcaption span {
+  margin-left: auto;
+  color: var(--text-3);
+}
+
+.rvs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--blue);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.rvs-link:hover {
+  text-decoration: underline;
+}
+
+.rvs-raw {
+  max-height: 320px;
+  margin: 0;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-panel);
+  color: var(--text-2);
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+/* 最近一次审核 */
+.rvd-history {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-raised);
+}
+
+.rvd-history header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rvd-history h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.rvd-history-meta {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+
+.rvd-history-note {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.rvd-history-points {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+
+.rvd-history-points code {
+  padding: 1px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--bg-pill);
+  font-size: 11.5px;
+}
+
+/* 审核决定 */
+.rdf {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-raised);
+}
+
+.rdf-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rdf-head h3 {
+  margin: 4px 0;
+  font-size: 17px;
+}
+
+.rdf-head p {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.rdf-progress {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-pill);
+}
+
+.rdf-progress strong {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rdf-progress em {
+  color: var(--text-3);
+  font-size: 11px;
+  font-style: normal;
+}
+
+.rdf-reviewer {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.rdf-reviewer span {
+  color: var(--text-3);
+}
+
+.rdf-reviewer em {
+  color: var(--text-3);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.rdf-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rdf-checks legend {
+  padding: 0 0 8px;
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+.rdf-check {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-panel);
+  cursor: pointer;
+}
+
+.rdf-check:hover {
+  border-color: var(--line-strong);
+}
+
+/*
+ * 隐藏的勾选框必须铺满整个 label：它的包含块若是外层 relative 祖先（.workspace / .app-shell），
+ * 位置就不随滚动容器移动，聚焦时浏览器为把它滚进视口会把整块内容推走（表现为整页白屏）。
+ */
+.rdf-check input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.rdf-check-box {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg-raised);
+  color: #fff;
+}
+
+.rdf-check.is-on {
+  border-color: var(--ok);
+}
+
+.rdf-check.is-on .rdf-check-box {
+  border-color: var(--ok);
+  background: var(--ok);
+}
+
+.rdf-check input:focus-visible + .rdf-check-box {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.rdf-check-text {
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.rdf-check.is-on .rdf-check-text {
+  color: var(--text);
+}
+
+.rdf-decisions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rdf-decision {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-panel);
+  color: var(--text-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.rdf-decision:hover {
+  background: var(--bg-raised);
+}
+
+.rdf-decision span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rdf-decision strong {
+  color: var(--text);
+  font-size: 13.5px;
+}
+
+.rdf-decision em {
+  color: var(--text-3);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.rdf-decision.is-pass.is-on {
+  border-color: var(--ok);
+  box-shadow: inset 0 0 0 1px var(--ok);
+}
+
+.rdf-decision.is-pass.is-on svg {
+  color: var(--ok);
+}
+
+.rdf-decision.is-back.is-on {
+  border-color: var(--bad);
+  box-shadow: inset 0 0 0 1px var(--bad);
+}
+
+.rdf-decision.is-back.is-on svg {
+  color: var(--bad);
+}
+
+.rdf-fields {
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.rdf-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+.rdf-fields input,
+.rdf-fields textarea {
+  padding: 9px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg-panel);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.rdf-fields input:focus,
+.rdf-fields textarea:focus {
+  outline: none;
+  border-color: var(--focus);
+}
+
+.rdf-fields input::placeholder,
+.rdf-fields textarea::placeholder {
+  color: var(--text-4);
+}
+
+.rdf-fields label.is-invalid input,
+.rdf-fields label.is-invalid textarea {
+  border-color: var(--bad);
+}
+
+.rdf-field-error {
+  color: var(--bad);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rdf-field-hint {
+  color: var(--text-4);
+  font-size: 12px;
+}
+
+.rdf-field-reload {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--focus);
+  font-family: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.approved-guard-target {
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+
+.approved-version-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 46vh;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.approved-version-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg-panel);
+}
+
+.approved-version-list p {
+  margin: 4px 0 0;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.approved-version-tag {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bg-raised);
+  color: var(--ok);
+  font-size: 11px;
+}
+
+/* 长标题省略：完整名称通过 title 属性悬停查看，不改写存储内容。 */
+.truncate-text {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.rdf-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rdf-hint {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+  .rdf-checks,
+  .rdf-decisions,
+  .rdf-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 窄屏：审核决定回到成片下方、制作过程之前 */
+  .rvd-body,
+  .rvd-body.has-aside {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "stage"
+      "side"
+      "story"
+      "history";
+  }
+
+  .rvd-aside {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 760px) {
+  .rvd {
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .rvd-title h2 {
+    font-size: 18px;
+  }
+
+  .rvs-step {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .rvs-dot {
+    width: 22px;
+    height: 22px;
+    font-size: 10px;
+  }
+
+  .rvs-rail::before {
+    top: 26px;
+  }
+
+  .rvs-content {
+    padding: 12px;
+  }
+
+  .rvs-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .rvs-media-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rdf {
+    padding: 14px;
+  }
+
+  .rdf-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rvd-aside .rdf-checks,
+  .rvd-aside .rdf-decisions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rvd-aside .rdf-foot {
+    position: static;
+    padding-top: 0;
+  }
+
+  .rdf-foot .btn {
+    justify-content: center;
+  }
+}

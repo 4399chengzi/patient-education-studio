@@ -1,0 +1,333 @@
+/* 侧边栏搜索入口复用一级导航按钮与动画图标，仅保留命令面板专属提示延迟 */
+.rail .command-search-trigger {
+  appearance: none;
+}
+
+.command-search-tip.rail-tip.rail-tip-floating {
+  animation-delay: 300ms;
+}
+
+dialog.command-palette-dialog {
+  position: fixed;
+  inset: 0 0 auto 0;
+  margin: 16vh auto 0;
+  width: min(600px, 92vw);
+  max-width: 92vw;
+  height: auto;
+  max-height: 70vh;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: #141414;
+  color: #f5f5f5;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+dialog.command-palette-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: command-palette-panel-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+dialog.command-palette-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  animation: command-palette-overlay-in 180ms ease-out both;
+}
+
+dialog.command-palette-dialog[data-closing="true"] {
+  animation: command-palette-panel-out 150ms ease-out both;
+}
+
+dialog.command-palette-dialog[data-closing="true"]::backdrop {
+  animation: command-palette-overlay-out 150ms ease-out both;
+}
+
+html[data-theme="light"] dialog.command-palette-dialog {
+  background: #FFFFFF;
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #111112;
+  box-shadow: 0 20px 50px rgba(17, 17, 18, 0.16), 0 4px 14px rgba(17, 17, 18, 0.08);
+}
+
+html[data-theme="light"] dialog.command-palette-dialog::backdrop {
+  background: rgba(17, 17, 18, 0.28);
+  backdrop-filter: none;
+}
+
+html[data-theme="light"] .command-palette-search {
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+html[data-theme="light"] .command-palette-search-icon {
+  color: #686C72;
+}
+
+html[data-theme="light"] .command-palette-dialog .command-palette-input {
+  color: #111112;
+}
+
+html[data-theme="light"] .command-palette-dialog .command-palette-input::placeholder {
+  color: #70747A;
+}
+
+html[data-theme="light"] .command-palette-heading {
+  color: #686C72;
+}
+
+html[data-theme="light"] .command-palette-list {
+  scrollbar-color: rgba(0, 0, 0, 0.16) transparent;
+}
+
+html[data-theme="light"] .command-palette-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.14);
+}
+
+html[data-theme="light"] .command-palette-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.24);
+}
+
+html[data-theme="light"] .command-palette-item:hover,
+html[data-theme="light"] .command-palette-item[data-active="true"] {
+  background: #F3F4F5;
+}
+
+html[data-theme="light"] .command-palette-item:focus-visible {
+  outline-color: rgba(17, 17, 18, 0.22);
+}
+
+html[data-theme="light"] .command-palette-badge {
+  background: #F3F4F5;
+  color: #525252;
+}
+
+html[data-theme="light"] .command-palette-item[data-active="true"] .command-palette-badge {
+  background: #E9EAEB;
+  color: #111112;
+}
+
+html[data-theme="light"] .command-palette-title {
+  color: #111112;
+}
+
+html[data-theme="light"] .command-palette-meta {
+  color: #686C72;
+}
+
+html[data-theme="light"] .command-palette-empty {
+  color: #70747A;
+}
+
+.command-palette-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.command-palette-search-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #7a7a7a;
+}
+
+.command-palette-search-icon svg {
+  display: block;
+}
+
+.command-palette-dialog .command-palette-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  color: #f5f5f5;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  transition: none;
+  appearance: none;
+}
+
+.command-palette-dialog .command-palette-input:hover,
+.command-palette-dialog .command-palette-input:focus,
+.command-palette-dialog .command-palette-input:focus-visible {
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+.command-palette-dialog .command-palette-input::placeholder {
+  color: #737373;
+  font-size: 16px;
+  opacity: 1;
+}
+
+.command-palette-heading {
+  padding: 14px 20px 8px;
+  flex-shrink: 0;
+  color: #808080;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.command-palette-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 10px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.command-palette-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.command-palette-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.command-palette-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.command-palette-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.command-palette-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.command-palette-item + .command-palette-item {
+  margin-top: 2px;
+}
+
+.command-palette-item:hover,
+.command-palette-item[data-active="true"] {
+  background: #262626;
+}
+
+.command-palette-item:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.28);
+  outline-offset: -1px;
+}
+
+.command-palette-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #242424;
+  color: #e0e0e0;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color 120ms ease;
+}
+
+.command-palette-item[data-active="true"] .command-palette-badge {
+  background: #2c2c2c;
+}
+
+.command-palette-badge svg {
+  display: block;
+}
+
+.command-palette-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.command-palette-title {
+  color: #f2f2f2;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.command-palette-meta {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin-top: 2px;
+  color: #888888;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.command-palette-summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.command-palette-time {
+  flex-shrink: 0;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.command-palette-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 38px 20px 46px;
+  color: #8a8a8a;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@keyframes command-palette-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes command-palette-overlay-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes command-palette-panel-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes command-palette-panel-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-8px) scale(0.96); }
+}

@@ -1,0 +1,402 @@
+/* ============================================================
+   患教工坊 · 主题令牌（Muse 网页端）
+   取色自 Muse 网页工作态：整页统一 #181819 画布，
+   浮起控件 #323232，选中行 #262527，气泡 #1f1f20，
+   细线 #28292b，未读/进行中用蓝 #3b82f6，连接成功用绿 #4ade80。
+   ============================================================ */
+:root {
+  color-scheme: dark;
+
+  /* 表面 */
+  --bg: #181819;
+  --bg-side: #181819;
+  --bg-side-hover: #212122;
+  --bg-side-active: #262527;
+  --bg-side-input: #323232;
+  --bg-panel: #1f1f20;
+  --bg-raised: #262627;
+  --bg-pill: #323232;
+  --bg-pill-hover: #3c3c3c;
+  --bg-canvas: #141415;
+
+  /* 描边与分隔 */
+  --line: #28292b;
+  --line-strong: #38383b;
+
+  /* 文字 */
+  --text: #ededed;
+  --text-2: #bcbcbe;
+  --text-3: #8e8e91;
+  --text-4: #6c6c6f;
+
+  /* 动作：白按钮，蓝点 */
+  --accent: #ffffff;
+  --accent-ink: #161616;
+  --blue: #3b82f6;
+  --focus: #dcdcde;
+
+  /* 语义色 */
+  --ok: #4ade80;
+  --warn: #f0b429;
+  --bad: #ff6b6b;
+
+  /* 圆角 */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+
+  /* 字体：拉丁走 Inter 系，中文走系统黑体（Muse 的 Optimistic 无中文字形，
+     中文界面实际也是系统字体，所以中文不需要追求复刻字体） */
+  --font-latin:
+    "Inter", "Inter Variable", "SF Pro Text", "Segoe UI Variable Text",
+    "Helvetica Neue", "Segoe UI", Roboto, Arial;
+  --font-cjk:
+    "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC",
+    "Source Han Sans SC", "Noto Sans CJK SC";
+  --font-sans: var(--font-latin), var(--font-cjk), system-ui, sans-serif;
+  --font-mono:
+    "SF Mono", "JetBrains Mono", "Cascadia Mono", Consolas, "Sarasa Mono SC",
+    monospace;
+
+  /* 布局 */
+  --rail-width: 64px;
+  --threads-width: 300px;
+  --profile-width: 340px;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #34343a transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #34343a;
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #45454b;
+  background-clip: content-box;
+}
+
+/* 硬编码深色表面 / 浅色文字 / 深色描边的变量化：深色主题保持原值，浅色主题在 theme-light.css 覆盖 */
+:root {
+  --edge-151516: #181819;
+  --edge-29292c: #29292c;
+  --edge-2f3a3a: #2f3a3a;
+  --edge-2f6f66: #2f6f66;
+  --edge-303034: #303034;
+  --edge-303036: #303036;
+  --edge-323236: #323236;
+  --edge-343437: #343437;
+  --edge-343438: #343438;
+  --edge-353538: #353538;
+  --edge-353947: #353947;
+  --edge-356f9f: #356f9f;
+  --edge-39393d: #39393d;
+  --edge-39393e: #39393e;
+  --edge-3a3a3e: #3a3a3e;
+  --edge-3b3b3f: #3b3b3f;
+  --edge-3b3b40: #3b3b40;
+  --edge-3c3c40: #3c3c40;
+  --edge-3d3d42: #3d3d42;
+  --edge-404044: #404044;
+  --edge-414145: #414145;
+  --edge-414146: #414146;
+  --edge-45454a: #45454a;
+  --edge-47474a: #47474a;
+  --edge-49494e: #49494e;
+  --edge-4a4a50: #4a4a50;
+  --edge-4c4c51: #4c4c51;
+  --edge-55555b: #55555b;
+  --edge-57575c: #57575c;
+  --edge-5a5a60: #5a5a60;
+  --ink-5eead4: #5eead4;
+  --ink-63e6c2: #63e6c2;
+  --ink-67f0c3: #67f0c3;
+  --ink-70b7ff: #70b7ff;
+  --ink-71b7ff: #71b7ff;
+  --ink-74d69a: #74d69a;
+  --ink-79aefc: #79aefc;
+  --ink-79b895: #79b895;
+  --ink-7ff0c8: #7ff0c8;
+  --ink-86efac: #86efac;
+  --ink-8fc4ff: #8fc4ff;
+  --ink-8fd8cd: #8fd8cd;
+  --ink-8fe0b4: #8fe0b4;
+  --ink-93c5fd: #93c5fd;
+  --ink-99f6e4: #99f6e4;
+  --ink-9da1b4: #9da1b4;
+  --ink-9dc3ff: #9dc3ff;
+  --ink-9fb3ad: #9fb3ad;
+  --ink-9fd8d0: #9fd8d0;
+  --ink-a0a0a5: #a0a0a5;
+  --ink-a6a6ac: #a6a6ac;
+  --ink-a7a2ff: #a7a2ff;
+  --ink-a7a7ac: #a7a7ac;
+  --ink-a8a8aa: #a8a8aa;
+  --ink-a99aff: #a99aff;
+  --ink-a9a9ae: #a9a9ae;
+  --ink-a9e0d8: #a9e0d8;
+  --ink-aaa5ff: #aaa5ff;
+  --ink-aaaab0: #aaaab0;
+  --ink-aab0c4: #aab0c4;
+  --ink-afadc4: #afadc4;
+  --ink-b6a8ff: #b6a8ff;
+  --ink-b6b6bb: #b6b6bb;
+  --ink-b6b6bc: #b6b6bc;
+  --ink-b7b1ff: #b7b1ff;
+  --ink-b8b5d5: #b8b5d5;
+  --ink-b8b8bc: #b8b8bc;
+  --ink-b8b8bd: #b8b8bd;
+  --ink-b8f5e3: #b8f5e3;
+  --ink-bdb9ff: #bdb9ff;
+  --ink-bdbdc2: #bdbdc2;
+  --ink-c2c2c6: #c2c2c6;
+  --ink-c4b5fd: #c4b5fd;
+  --ink-c5c5c9: #c5c5c9;
+  --ink-c8c8ca: #c8c8ca;
+  --ink-c8c8cc: #c8c8cc;
+  --ink-c9c9cb: #c9c9cb;
+  --ink-cfcfd1: #cfcfd1;
+  --ink-cfcfd2: #cfcfd2;
+  --ink-d0d0d3: #d0d0d3;
+  --ink-d5d5d7: #d5d5d7;
+  --ink-d6c9ff: #d6c9ff;
+  --ink-d6d2ff: #d6d2ff;
+  --ink-d6d6d8: #d6d6d8;
+  --ink-d7e7e5: #d7e7e5;
+  --ink-d8b978: #d8b978;
+  --ink-d8fbef: #d8fbef;
+  --ink-d9c07a: #d9c07a;
+  --ink-d9ceff: #d9ceff;
+  --ink-d9d9dc: #d9d9dc;
+  --ink-d9d9df: #d9d9df;
+  --ink-dddde0: #dddde0;
+  --ink-dddde1: #dddde1;
+  --ink-dedee1: #dedee1;
+  --ink-dedee2: #dedee2;
+  --ink-e2e2e6: #e2e2e6;
+  --ink-e3e3e4: #e3e3e4;
+  --ink-e3e3e5: #e3e3e5;
+  --ink-e4e4e7: #e4e4e7;
+  --ink-e6e6e7: #e6e6e7;
+  --ink-e6e6e8: #e6e6e8;
+  --ink-e6e7ec: #e6e7ec;
+  --ink-e7e7ea: #e7e7ea;
+  --ink-e8a85a: #e8a85a;
+  --ink-e8b56a: #e8b56a;
+  --ink-e8d291: #e8d291;
+  --ink-e8e8ea: #e8e8ea;
+  --ink-e8e8eb: #e8e8eb;
+  --ink-e8f3ff: #e8f3ff;
+  --ink-ece9ff: #ece9ff;
+  --ink-ededee: #ededee;
+  --ink-eeeeee: #eeeeee;
+  --ink-eeeeef: #eeeeef;
+  --ink-eeeef0: #eeeef0;
+  --ink-eef7f4: #eef7f4;
+  --ink-effffb: #effffb;
+  --ink-f08b8b: #f08b8b;
+  --ink-f09a9a: #f09a9a;
+  --ink-f0cf8a: #f0cf8a;
+  --ink-f0f0f2: #f0f0f2;
+  --ink-f1f1f2: #f1f1f2;
+  --ink-f1f1f3: #f1f1f3;
+  --ink-f2f2f3: #f2f2f3;
+  --ink-f2f2f4: #f2f2f4;
+  --ink-f4f4f5: #f4f4f5;
+  --ink-f4f4f6: #f4f4f6;
+  --ink-f5f5f6: #f5f5f6;
+  --ink-f6e0c2: #f6e0c2;
+  --ink-f6f6f7: #f6f6f7;
+  --ink-f7f7f7: #f7f7f7;
+  --ink-f7f7fb: #f7f7fb;
+  --ink-fcd34d: #fcd34d;
+  --ink-ff8a9b: #ff8a9b;
+  --ink-ff8e9b: #ff8e9b;
+  --ink-ff8fa3: #ff8fa3;
+  --ink-ff909a: #ff909a;
+  --ink-ffb4b4: #ffb4b4;
+  --ink-ffd166: #ffd166;
+  --ink-ffffff: #ffffff;
+  --surf-000000: #000000;
+  --surf-0878e8: #0878e8;
+  --surf-0c0c0d: #0c0c0d;
+  --surf-0c0d10: #0c0d10;
+  --surf-0d0d0e: #0d0d0e;
+  --surf-0d0e0e: #0d0e0e;
+  --surf-0e0f10: #0e0f10;
+  --surf-0f0f10: #0f0f10;
+  --surf-0f1011: #0f1011;
+  --surf-0f9f91: #0f9f91;
+  --surf-101011: #101011;
+  --surf-101112: #101112;
+  --surf-111111: #111111;
+  --surf-111216: #111216;
+  --surf-147de0: #147de0;
+  --surf-14b8a6: #14b8a6;
+  --surf-151516: #151516;
+  --surf-161616: #161616;
+  --surf-161820: #161820;
+  --surf-162925: #162925;
+  --surf-1687f4: #1687f4;
+  --surf-171718: #171718;
+  --surf-17191a: #17191a;
+  --surf-171d1f: #171d1f;
+  --surf-171f21: #171f21;
+  --surf-181819: #181819;
+  --surf-181928: #181928;
+  --surf-183454: #183454;
+  --surf-19191c: #19191c;
+  --surf-191a1c: #191a1c;
+  --surf-191b1d: #191b1d;
+  --surf-1b1b1c: #1b1b1c;
+  --surf-1b1b1d: #1b1b1d;
+  --surf-1b1b1e: #1b1b1e;
+  --surf-1b1f22: #1b1f22;
+  --surf-1b2327: #1b2327;
+  --surf-1b2a28: #1b2a28;
+  --surf-1b2f2c: #1b2f2c;
+  --surf-1c4066: #1c4066;
+  --surf-1d1d1f: #1d1d1f;
+  --surf-1d1d20: #1d1d20;
+  --surf-1d1f20: #1d1f20;
+  --surf-1d334b: #1d334b;
+  --surf-1e1e20: #1e1e20;
+  --surf-1e2b2f: #1e2b2f;
+  --surf-1f1f21: #1f1f21;
+  --surf-1f1f22: #1f1f22;
+  --surf-1f2b2f: #1f2b2f;
+  --surf-1f3a36: #1f3a36;
+  --surf-202021: #202021;
+  --surf-202022: #202022;
+  --surf-202023: #202023;
+  --surf-20252a: #20252a;
+  --surf-202a2c: #202a2c;
+  --surf-213a53: #213a53;
+  --surf-222224: #222224;
+  --surf-222225: #222225;
+  --surf-222226: #222226;
+  --surf-223035: #223035;
+  --surf-232325: #232325;
+  --surf-232326: #232326;
+  --surf-232633: #232633;
+  --surf-232a2c: #232a2c;
+  --surf-242426: #242426;
+  --surf-242428: #242428;
+  --surf-24403c: #24403c;
+  --surf-252527: #252527;
+  --surf-2563eb: #2563eb;
+  --surf-262527: #262527;
+  --surf-26333a: #26333a;
+  --surf-272729: #272729;
+  --surf-28234b: #28234b;
+  --surf-28282a: #28282a;
+  --surf-28282b: #28282b;
+  --surf-28292b: #28292b;
+  --surf-29272f: #29272f;
+  --surf-29292b: #29292b;
+  --surf-29292c: #29292c;
+  --surf-292a2c: #292a2c;
+  --surf-2a2745: #2a2745;
+  --surf-2a2a2d: #2a2a2d;
+  --surf-2b1d1e: #2b1d1e;
+  --surf-2b2b2e: #2b2b2e;
+  --surf-2c2c30: #2c2c30;
+  --surf-2e2e30: #2e2e30;
+  --surf-2e2e31: #2e2e31;
+  --surf-2e2e32: #2e2e32;
+  --surf-2f2f31: #2f2f31;
+  --surf-2f2f32: #2f2f32;
+  --surf-2f3a49: #2f3a49;
+  --surf-2f72ad: #2f72ad;
+  --surf-303032: #303032;
+  --surf-303033: #303033;
+  --surf-323232: #323232;
+  --surf-323233: #323233;
+  --surf-323234: #323234;
+  --surf-323235: #323235;
+  --surf-323236: #323236;
+  --surf-326fa8: #326fa8;
+  --surf-333335: #333335;
+  --surf-343436: #343436;
+  --surf-343438: #343438;
+  --surf-35305e: #35305e;
+  --surf-35313e: #35313e;
+  --surf-353538: #353538;
+  --surf-35353a: #35353a;
+  --surf-363638: #363638;
+  --surf-366da1: #366da1;
+  --surf-37373a: #37373a;
+  --surf-38383c: #38383c;
+  --surf-38383d: #38383d;
+  --surf-3a3a3c: #3a3a3c;
+  --surf-3a3a3d: #3a3a3d;
+  --surf-3a3a3e: #3a3a3e;
+  --surf-3b3b3e: #3b3b3e;
+  --surf-3b3b40: #3b3b40;
+  --surf-3b82bd: #3b82bd;
+  --surf-3b82f6: #3b82f6;
+  --surf-3d3d41: #3d3d41;
+  --surf-3e3e41: #3e3e41;
+  --surf-404044: #404044;
+  --surf-414145: #414145;
+  --surf-414147: #414147;
+  --surf-424247: #424247;
+  --surf-424345: #424345;
+  --surf-444449: #444449;
+  --surf-45454a: #45454a;
+  --surf-46464c: #46464c;
+  --surf-47474a: #47474a;
+  --surf-48484c: #48484c;
+  --surf-48494b: #48494b;
+  --surf-4a4a4d: #4a4a4d;
+  --surf-4a4a4f: #4a4a4f;
+  --surf-4c4d50: #4c4d50;
+  --surf-505055: #505055;
+  --surf-555659: #555659;
+  --surf-5a5a5e: #5a5a5e;
+  --surf-5b8cff: #5b8cff;
+  --surf-6358dc: #6358dc;
+  --surf-665bf1: #665bf1;
+  --surf-707074: #707074;
+  --surf-7770ec: #7770ec;
+  --surf-8b5cf6: #8b5cf6;
+  --surf-c01f37: #c01f37;
+  --surf-c9344f: #c9344f;
+  --surf-cf1f3d: #cf1f3d;
+  --surf-d02039: #d02039;
+  --surf-df2948: #df2948;
+  --surf-df3b59: #df3b59;
+  --surf-ff4d6d: #ff4d6d;
+}

@@ -1,0 +1,69 @@
+{
+  "id": "feishu_doubao_material_compliance",
+  "pluginKey": "@official-plugins/ai-text-to-json",
+  "pluginVersion": "1.0.26",
+  "name": "飞书豆包资料合规预审智能体",
+  "description": "用于患教资料合规预审的结构化输出，基于飞书内置豆包大模型将待审核内容转换为合规预审结果JSON。",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "完整系统提示词与待审核JSON内容"
+      }
+    },
+    "required": [
+      "text"
+    ]
+  },
+  "formValue": {
+    "prompt": "{{input.text}}",
+    "jsonStructure": [
+      {
+        "name": "assessmentId",
+        "paramType": "String",
+        "paramDescription": "审核任务唯一标识ID"
+      },
+      {
+        "name": "status",
+        "paramType": "String",
+        "paramDescription": "审核状态，取值范围：PASS/REVIEW_REQUIRED/BLOCKED/UNVERIFIED/ERROR"
+      },
+      {
+        "name": "summary",
+        "paramType": "String",
+        "paramDescription": "审核结果摘要说明"
+      },
+      {
+        "name": "materials",
+        "paramType": "Array",
+        "paramDescription": "资料列表，items schema: {materialId: string(资料唯一标识), sourceVerification: string(来源验证结果), usagePermission: string(使用权限状态), medicalReview: string(医学审核状态)}"
+      },
+      {
+        "name": "evidence",
+        "paramType": "Array",
+        "paramDescription": "证据列表，items schema: {evidenceId: string(证据唯一标识), materialId: string(关联资料ID), materialVersion: string(资料版本), claim: string(主张内容), originalQuote: string(原文引用), pageNumber: Number(页码), section: string(章节), status: string(证据状态), relatedMessageIds: Array<string>(关联消息ID列表)}"
+      },
+      {
+        "name": "issues",
+        "paramType": "Array",
+        "paramDescription": "问题列表，items schema: {issueId: string(问题唯一标识), severity: string(严重程度), category: string(问题分类), targetId: string(目标对象ID), originalText: string(原文内容), reason: string(问题原因), suggestion: string(修改建议), suggestedText: string(建议修改后的文本), resolved: Boolean(是否已解决)}"
+      },
+      {
+        "name": "excludedMaterialIds",
+        "paramType": "Array",
+        "paramDescription": "被排除的资料ID列表，items为string类型"
+      },
+      {
+        "name": "requiresHumanReview",
+        "paramType": "Boolean",
+        "paramDescription": "是否需要人工审核"
+      }
+    ],
+    "modelID": "2015",
+    "modelParams": {
+      "maxTokens": 8000,
+      "temperature": 0.1
+    }
+  }
+}

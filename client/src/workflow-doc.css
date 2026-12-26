@@ -1,0 +1,525 @@
+/* STEP 01–03 文档式排版与精简卡片（渐进式降噪改版）
+   仅做呈现层覆盖：桌面规则统一在 @media (min-width: 761px)，≤760px 既有样式不变。
+   新增元素（步骤头部 InfoTip、分镜卡片「更多细节」disclosure）基线样式所有宽度适用。 */
+
+/* ---------- 步骤头部：静态说明改为 h2 旁的 InfoTip ---------- */
+.chat-scroll.has-workflow-stepper .workflow-step-heading .workflow-step-info {
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+/* ---------- STEP 03 卡片「更多细节 / 高级选项」disclosure（新增元素基线） ---------- */
+.chat-scroll.has-workflow-stepper .workflow-step-card .storyboard-shot-actions {
+  margin-left: auto;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .storyboard-details-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--wf-panel-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--wf-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .storyboard-details-toggle:hover {
+  border-color: var(--wf-border-hover);
+  background: var(--wf-soft);
+  color: var(--wf-ink);
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .storyboard-details-toggle:focus-visible {
+  outline: 2px solid var(--wf-focus);
+  outline-offset: 2px;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .storyboard-details-toggle svg {
+  flex: none;
+  color: var(--wf-muted);
+  transform: rotate(90deg);
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .storyboard-details-toggle.is-open svg {
+  color: var(--wf-ink);
+  transform: rotate(-90deg);
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .storyboard-shot-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--wf-divider);
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .storyboard-shot-details .storyboard-shot-purpose {
+  margin: 0;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .storyboard-shot-details .storyboard-shot-meta {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .storyboard-shot-advanced {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .storyboard-shot-advanced .storyboard-prompt-toggle {
+  margin-left: 0;
+}
+
+@media (min-width: 761px) {
+  /* ============================================================
+     单一主操作：步骤头部次要按钮降为中性轻量小按钮
+     ============================================================ */
+  .chat-scroll.has-workflow-stepper .workflow-step-head .plan-edit-toggle,
+  .chat-scroll.has-workflow-stepper .workflow-step-head .plan-edit-toggle.strategy-source-btn,
+  .chat-scroll.has-workflow-stepper .workflow-step-head .plan-edit-toggle.precheck-open-btn {
+    height: 30px;
+    min-height: 30px;
+    padding: 0 10px;
+    border-color: transparent;
+    background: transparent;
+    color: var(--wf-muted);
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-head .plan-edit-toggle:hover:not(:disabled),
+  .chat-scroll.has-workflow-stepper .workflow-step-head .plan-edit-toggle.strategy-source-btn:hover:not(:disabled) {
+    border-color: transparent;
+    background: var(--wf-soft);
+    color: var(--wf-ink);
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-head .plan-edit-toggle:disabled {
+    border-color: transparent;
+    background: transparent;
+    color: var(--wf-subtle);
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-head .plan-edit-toggle svg,
+  .chat-scroll.has-workflow-stepper .workflow-step-head .precheck-open-btn svg {
+    color: currentColor;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-head .workflow-step-toggle {
+    height: 30px;
+    min-height: 30px;
+    min-width: 30px;
+    padding: 0 9px;
+    border-color: transparent;
+    background: transparent;
+    color: var(--wf-muted);
+    font-size: 12.5px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-head .workflow-step-toggle:hover {
+    border-color: transparent;
+    background: var(--wf-soft);
+    color: var(--wf-ink);
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-head .workflow-step-toggle-label {
+    font-size: 12.5px;
+  }
+
+  /* ============================================================
+     STEP 01 患教策略：居中窄幅文档式分节
+     ============================================================ */
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-options {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 26px 0;
+    border: 0;
+    border-top: 1px solid var(--wf-divider);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card:hover {
+    transform: none;
+    border-color: var(--wf-divider);
+    box-shadow: none;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card.selected {
+    padding: 26px 16px;
+    border: 0;
+    border-top: 1px solid var(--wf-divider);
+    border-left: 2px solid var(--wf-primary-bg);
+    border-radius: 0;
+    background: var(--wf-soft);
+    box-shadow: none;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card:first-child {
+    padding-top: 6px;
+    border-top: 0;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card.selected:first-child {
+    padding-top: 26px;
+    border-top: 0;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card-top {
+    margin-bottom: 10px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-quote {
+    margin-top: 14px;
+    padding: 2px 0 2px 14px;
+    border-left: 2px solid var(--wf-quote-line);
+    border-radius: 0;
+    background: transparent;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metrics {
+    margin-top: 18px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric,
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric.is-wide {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card-bottom {
+    margin-top: 0;
+    padding-top: 18px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-best-for {
+    white-space: normal;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-choose-btn {
+    align-self: flex-start;
+    width: auto;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 22px;
+    border-color: transparent;
+    background: var(--wf-primary-bg);
+    color: var(--wf-primary-text);
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-choose-btn:hover:not(:disabled) {
+    border-color: transparent;
+    background: var(--wf-primary-hover);
+    color: var(--wf-primary-text);
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-choose-btn.is-selected {
+    border-color: var(--wf-emerald-border);
+    background: var(--wf-emerald-soft);
+    color: var(--wf-emerald);
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-choose-btn:disabled:not(.is-selected) {
+    border-color: transparent;
+    background: var(--wf-soft-2);
+    color: var(--wf-subtle);
+    opacity: 1;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-choose-btn:focus-visible,
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-evidence-link:focus-visible {
+    outline: 2px solid var(--wf-focus);
+    outline-offset: 2px;
+  }
+
+  /* ============================================================
+     STEP 02 科普剧本：居中窄幅文档式正文，去多层卡片套娃
+     ============================================================ */
+  .chat-scroll.has-workflow-stepper .workflow-step-card.script-workspace .script-result {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.script-workspace .script-config-panel {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.script-workspace .script-config-toggle {
+    padding: 0 8px;
+    border-color: transparent;
+    background: transparent;
+    color: var(--wf-muted);
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.script-workspace .script-config-toggle:hover {
+    border-color: transparent;
+    background: var(--wf-soft);
+    color: var(--wf-ink);
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.script-workspace .script-characters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.script-workspace .script-character-card {
+    padding: 14px 0;
+    border: 0;
+    border-top: 1px solid var(--wf-divider);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.script-workspace .scene-narration-block {
+    padding: 2px 0 2px 14px;
+    border-left: 2px solid var(--wf-quote-line);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.script-workspace .scene-narration-block > span {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.script-workspace .script-scenes-toggle {
+    height: 32px;
+    padding: 0 10px;
+    border-color: transparent;
+    background: transparent;
+    color: var(--wf-muted);
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.script-workspace .script-scenes-toggle:hover,
+  .chat-scroll.has-workflow-stepper .workflow-step-card.script-workspace .script-scenes-toggle.is-active {
+    border-color: transparent;
+    background: var(--wf-soft);
+    color: var(--wf-ink);
+  }
+
+  /* ============================================================
+     STEP 03 分镜脚本：工具栏轻量化 + 精简卡片
+     ============================================================ */
+  .chat-scroll.has-workflow-stepper .workflow-step-card.storyboard-workspace .storyboard-toolbar-btn {
+    height: 30px;
+    min-height: 30px;
+    padding: 0 10px;
+    border-color: transparent;
+    background: transparent;
+    color: var(--wf-muted);
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.storyboard-workspace .storyboard-toolbar-btn:hover {
+    border-color: transparent;
+    background: var(--wf-soft);
+    color: var(--wf-ink);
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.storyboard-workspace .storyboard-toolbar-btn.is-active {
+    border-color: transparent;
+    background: var(--wf-soft);
+    color: var(--wf-ink);
+    font-weight: 500;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.storyboard-workspace .storyboard-guide-entry {
+    min-height: 0;
+    margin: 4px 0 14px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--wf-muted);
+    font-size: 12.5px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.storyboard-workspace .storyboard-guide-entry:hover {
+    border-color: transparent;
+    background: transparent;
+    color: var(--wf-ink);
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.storyboard-workspace .storyboard-guide-entry-icon {
+    width: 22px;
+    height: 22px;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.storyboard-workspace .storyboard-shot-card {
+    padding: 18px 20px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.storyboard-workspace .storyboard-shot-body {
+    gap: 12px;
+    margin-top: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-scroll.has-workflow-stepper .workflow-step-card .storyboard-details-toggle,
+  .chat-scroll.has-workflow-stepper .workflow-step-card .storyboard-details-toggle svg,
+  .chat-scroll.has-workflow-stepper .workflow-step-head .plan-edit-toggle,
+  .chat-scroll.has-workflow-stepper .workflow-step-head .workflow-step-toggle,
+  .chat-scroll.has-workflow-stepper .workflow-step-card .storyboard-prompt-area {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ---------- 粘性步骤条（桌面）：不透明底 / 卡片滚动留白 / 标签不截断 ---------- */
+@media (min-width: 761px) {
+  .chat-scroll.has-workflow-stepper .workflow-stepper-wrap {
+    background: var(--wf-panel);
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card {
+    scroll-margin-top: 84px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-stepper-label {
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+  }
+}
+
+/* STEP 02 分场标签条：最后一个场次不被「展开全部场次」按钮裁切 */
+.chat-scroll.has-workflow-stepper .workflow-step-card .script-scene-tab-scroll {
+  padding-right: 16px;
+}
+
+/* 窄桌面（761–1400px）：步骤条紧凑间距，六个标签完整展示 */
+@media (min-width: 761px) and (max-width: 1400px) {
+  .chat-scroll.has-workflow-stepper .workflow-stepper-inner {
+    padding: 6px 16px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-stepper {
+    gap: 6px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-stepper-btn {
+    padding: 4px 4px;
+    gap: 4px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-stepper-side {
+    gap: 8px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-collapse-all {
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+}
+
+/* ---------- 顶部七步条去重：右栏展开且非专注时隐藏（专注/右栏收起/窄屏仍显示） ---------- */
+@media (min-width: 761px) {
+  .app-shell.profile-open:not(.focus-mode) .workflow-stepper-wrap {
+    display: none;
+  }
+
+  /* 步骤切换平滑过渡 */
+  .chat-scroll.has-workflow-stepper .workflow-stepper-btn,
+  .chat-scroll.has-workflow-stepper .workflow-stepper-node,
+  .chat-scroll.has-workflow-stepper .workflow-stepper-label {
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-stepper-connector {
+    transition: background-color 0.28s ease;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-stepper-progress-fill {
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 当前步骤节点/标签：柔和轻底 */
+  .chat-scroll.has-workflow-stepper .workflow-stepper-btn.is-active,
+  .chat-scroll.has-workflow-stepper .workflow-stepper-btn.is-current {
+    border-radius: 10px;
+    background: rgba(99, 102, 241, 0.12);
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-stepper-btn.is-active .workflow-stepper-label,
+  .chat-scroll.has-workflow-stepper .workflow-stepper-btn.is-current .workflow-stepper-label {
+    color: var(--wf-ink);
+  }
+}
+
+/* ---------- 减嵌套：分镜卡内灰块改纯色背景 + 留白 + 细分隔线 ---------- */
+@media (min-width: 761px) {
+  .chat-scroll.has-workflow-stepper .workflow-step-card.storyboard-workspace .storyboard-dialogue-bar {
+    padding-left: 14px;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.storyboard-workspace .storyboard-prompt-panel {
+    padding: 12px 0 0;
+    border: 0;
+    border-top: 1px solid var(--wf-divider);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.storyboard-workspace .storyboard-duration-strip {
+    border-color: var(--wf-divider);
+    background: transparent;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.storyboard-workspace .storyboard-shot-card.is-prompts-open {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-scroll.has-workflow-stepper .workflow-stepper-btn,
+  .chat-scroll.has-workflow-stepper .workflow-stepper-node,
+  .chat-scroll.has-workflow-stepper .workflow-stepper-label,
+  .chat-scroll.has-workflow-stepper .workflow-stepper-connector,
+  .chat-scroll.has-workflow-stepper .workflow-stepper-progress-fill,
+  .chat-scroll.has-workflow-stepper .workflow-collapse-all {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* 移动端分镜「更多细节」按钮保持 40px 触控高度 */
+@media (max-width: 760px) {
+  .chat-scroll.has-workflow-stepper .workflow-step-card .storyboard-details-toggle {
+    height: 40px;
+    min-height: 40px;
+  }
+}

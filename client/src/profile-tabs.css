@@ -1,0 +1,508 @@
+/* 右侧栏四图标 Tab（渐进式降噪改版）：精简噜噜头部 + 进度 / 资料 / 历史 / 设置 */
+
+.profile {
+  --ptab-hover-bg: var(--bg-hover, rgba(127, 127, 127, 0.1));
+  --ptab-active-bg: var(--bg-pill);
+  --ptab-focus: var(--focus, rgba(127, 127, 127, 0.4));
+  --ptab-track-bg: var(--bg-raised);
+  --ptab-slider-bg: #FFFFFF;
+  --ptab-slider-fg: #111112;
+  --ptab-slider-shadow: 0 1px 3px rgba(0, 0, 0, 0.14), 0 1px 1px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .profile {
+  --ptab-active-bg: var(--bg-panel);
+  --ptab-track-bg: #F3F4F6;
+}
+
+/* —— 精简头部：缩小噜噜 + 单行真实状态 —— */
+.profile .profile-head {
+  padding: 16px 16px 0;
+}
+
+.profile .profile-hero {
+  margin: 4px auto 0;
+  min-height: 0;
+}
+
+.ptabs-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.ptabs-status-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.ptabs-status-action svg {
+  flex: none;
+}
+
+.ptabs-status-sep {
+  color: var(--text-3);
+}
+
+.ptabs-status-conn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-2);
+}
+
+.ptabs-status-conn::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.ptabs-status-conn.is-offline::before {
+  background: var(--text-3);
+}
+
+/* —— 图标 Tab 栏：浅灰胶囊底座 + 白色滑动指示块 —— */
+.ptabs-bar {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: calc(var(--profile-width) - 33px);
+  box-sizing: border-box;
+  margin: 10px auto 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--ptab-track-bg);
+}
+
+.ptab-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 4);
+  border-radius: 999px;
+  background: var(--ptab-slider-bg);
+  box-shadow: var(--ptab-slider-shadow);
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ptab {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.ptab svg {
+  display: block;
+}
+
+.ptab:hover {
+  background: transparent;
+  color: var(--text);
+}
+
+.ptab.is-active {
+  background: transparent;
+  color: var(--ptab-slider-fg);
+}
+
+.ptab:focus-visible {
+  outline: 2px solid var(--ptab-focus);
+  outline-offset: 2px;
+}
+
+/* —— 内容区：滚动容器沿用 .profile-scroll —— */
+.ptabs-panel {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 4px;
+}
+
+.profile .ptabs-panel .profile-section {
+  margin-top: 0;
+  padding: 14px 0 10px;
+  border-top: 1px solid var(--line);
+}
+
+.profile .ptabs-panel .profile-section:first-child {
+  padding-top: 6px;
+  border-top: 0;
+}
+
+/* 减嵌套：最近工作流不再套卡片与灰底，改为留白 + 细分隔线 */
+.profile .profile-scroll .profile-recent {
+  margin: 0;
+  padding: 12px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+/* —— 进度 Tab：可点击步骤行 + 右侧打开内容按钮 —— */
+.ptabs-step-row {
+  min-height: 0;
+  padding: 0;
+  gap: 2px;
+}
+
+.ptabs-step-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 46px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+/* 当前进行中任务：轻微呼吸动效（reduced-motion 下关闭） */
+.ptabs-step-row.is-live .task-ico,
+.ptabs-step-row.is-live .task-state.live {
+  animation: ptab-live-breathe 2.2s ease-in-out infinite;
+}
+
+@keyframes ptab-live-breathe {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.62;
+    transform: scale(0.94);
+  }
+}
+
+.ptabs-step-main:hover {
+  background: var(--ptab-hover-bg);
+}
+
+.ptabs-step-main:focus-visible {
+  outline: 2px solid var(--ptab-focus);
+  outline-offset: -2px;
+}
+
+.ptabs-step-open {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ptabs-step-open:hover {
+  background: var(--ptab-hover-bg);
+  color: var(--text);
+}
+
+.ptabs-step-open:focus-visible {
+  outline: 2px solid var(--ptab-focus);
+  outline-offset: 2px;
+}
+
+/* —— 资料 Tab：清单 + 状态徽章 + 行内展开快捷查看 —— */
+.ptabs-ref-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.ptabs-ref {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.ptabs-ref:last-child {
+  border-bottom: 0;
+}
+
+.ptabs-ref-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-height: 0;
+  padding: 10px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.ptabs-ref-head:hover {
+  background: var(--ptab-hover-bg);
+}
+
+.ptabs-ref-head:focus-visible {
+  outline: 2px solid var(--ptab-focus);
+  outline-offset: -2px;
+}
+
+.ptabs-ref-caret {
+  flex: none;
+  display: inline-flex;
+  margin-top: 2px;
+  color: var(--text-3);
+}
+
+.ptabs-ref-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ptabs-ref-main strong {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.ptabs-ref-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ptabs-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--bg-pill);
+  color: var(--text-2);
+  font-size: 11px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.ptabs-badge.is-ok {
+  color: var(--ok);
+}
+
+.ptabs-badge.is-warn {
+  color: var(--warn);
+}
+
+.ptabs-badge.is-bad {
+  color: var(--bad);
+}
+
+.ptabs-ref-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 2px 12px 24px;
+}
+
+.ptabs-ref-summary {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ptabs-ref-link {
+  color: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ptabs-ref-excerpt {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* —— 设置 Tab：模式开关 / 明暗外观 / 完整设置 —— */
+.ptabs-mode {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+}
+
+.ptabs-mode-opt {
+  flex: 1 1 0%;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ptabs-mode-opt:hover:not(:disabled) {
+  background: var(--ptab-hover-bg);
+  color: var(--text);
+}
+
+.ptabs-mode-opt.is-active {
+  background: var(--ptab-slider-bg);
+  color: var(--ptab-slider-fg);
+  font-weight: 600;
+}
+
+.ptabs-mode-opt:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.ptabs-mode-opt:focus-visible {
+  outline: 2px solid var(--ptab-focus);
+  outline-offset: 2px;
+}
+
+.ptabs-hint {
+  margin: 8px 2px 0;
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ptabs-inline-error {
+  margin: 6px 2px 0;
+  color: var(--bad);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ptabs-appearance {
+  display: flex;
+  justify-content: flex-start;
+  padding: 2px 0;
+}
+
+.ptabs-more-settings {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.ptabs-more-settings:hover:not(:disabled) {
+  background: var(--ptab-hover-bg);
+}
+
+.ptabs-more-settings:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ptabs-more-settings:focus-visible {
+  outline: 2px solid var(--ptab-focus);
+  outline-offset: 2px;
+}
+
+/* —— 移动端（≤760px）：面板为覆盖抽屉，宽度与触控目标适配 —— */
+@media (max-width: 760px) {
+  .ptabs-bar {
+    width: calc(100% - 32px);
+  }
+
+  .ptab {
+    height: 44px;
+  }
+
+  .ptabs-step-main {
+    min-height: 56px;
+  }
+
+  .ptabs-step-open {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ptab-indicator,
+  .ptab,
+  .ptabs-step-main,
+  .ptabs-step-open,
+  .ptabs-ref-head,
+  .ptabs-mode-opt,
+  .ptabs-more-settings {
+    transition: none;
+  }
+
+  .ptabs-step-row.is-live .task-ico,
+  .ptabs-step-row.is-live .task-state {
+    animation: none;
+  }
+}

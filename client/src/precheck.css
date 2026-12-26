@@ -1,0 +1,1156 @@
+/* 医学合规前置自检：STEP 02/03 操作按钮、右侧 420px 抽屉、忽略原因确认与审核详情摘要 */
+
+.plan-head-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.precheck-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.precheck-open-btn svg {
+  flex: none;
+}
+
+.precheck-open-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.precheck-drawer,
+dialog.precheck-ignore-dialog,
+.rvd-precheck {
+  --pch-bg: var(--bg-panel);
+  --pch-surface: var(--bg-raised);
+  --pch-border: var(--line);
+  --pch-border-strong: var(--line-strong);
+  --pch-text: var(--text);
+  --pch-muted: var(--text-3);
+  --pch-high-text: #fca5a5;
+  --pch-high-bg: rgba(220, 38, 38, 0.14);
+  --pch-high-border: rgba(248, 113, 113, 0.42);
+  --pch-medium-text: #fcd34d;
+  --pch-medium-bg: rgba(217, 119, 6, 0.15);
+  --pch-medium-border: rgba(251, 191, 36, 0.4);
+  --pch-pass-text: #6ee7b7;
+  --pch-pass-bg: rgba(5, 150, 105, 0.16);
+  --pch-pass-border: rgba(52, 211, 153, 0.4);
+  --pch-original-text: #fecaca;
+  --pch-original-bg: rgba(220, 38, 38, 0.1);
+  --pch-mark-bg: rgba(220, 38, 38, 0.32);
+  --pch-mark-text: #fee2e2;
+  --pch-primary-bg: #f1f1f2;
+  --pch-primary-hover: #ffffff;
+  --pch-primary-text: #19191a;
+  --pch-btn-bg: var(--bg-raised);
+  --pch-btn-border: var(--line-strong);
+  --pch-btn-text: var(--text);
+  --pch-btn-hover: var(--bg-pill-hover);
+  --pch-disabled-bg: var(--bg-raised);
+  --pch-disabled-text: #9ca3af;
+}
+
+/* ---------- 右侧 420px 抽屉 ---------- */
+.precheck-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+}
+
+.precheck-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.52);
+  animation: precheckScrimIn 0.16s ease both;
+}
+
+.precheck-drawer {
+  position: relative;
+  margin-left: auto;
+  width: 420px;
+  max-width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  outline: none;
+  border-left: 1px solid var(--pch-border);
+  border-radius: 16px 0 0 16px;
+  background: var(--pch-bg);
+  color: var(--pch-text);
+  box-shadow: -24px 0 64px rgba(0, 0, 0, 0.42);
+  animation: precheckDrawerIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.precheck-head {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--pch-border);
+}
+
+.precheck-head-copy {
+  min-width: 0;
+}
+
+.precheck-eyebrow {
+  display: block;
+  color: var(--pch-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+
+.precheck-head h2 {
+  margin: 6px 0 0;
+  color: var(--pch-text);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.precheck-head p {
+  margin: 6px 0 0;
+  color: var(--pch-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.precheck-close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--pch-muted);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.precheck-close:hover:not(:disabled) {
+  background: var(--pch-surface);
+  color: var(--pch-text);
+}
+
+.precheck-close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.precheck-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.precheck-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.precheck-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--pch-border);
+  border-radius: 12px;
+  background: var(--pch-surface);
+}
+
+.precheck-stat span {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--pch-muted);
+}
+
+.precheck-stat strong {
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--pch-text);
+}
+
+.precheck-stat em {
+  font-style: normal;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--pch-muted);
+}
+
+.precheck-stat.high {
+  border-color: var(--pch-high-border);
+  background: var(--pch-high-bg);
+}
+
+.precheck-stat.high span,
+.precheck-stat.high strong,
+.precheck-stat.high em {
+  color: var(--pch-high-text);
+}
+
+.precheck-stat.medium {
+  border-color: var(--pch-medium-border);
+  background: var(--pch-medium-bg);
+}
+
+.precheck-stat.medium span,
+.precheck-stat.medium strong,
+.precheck-stat.medium em {
+  color: var(--pch-medium-text);
+}
+
+.precheck-stat.pass {
+  border-color: var(--pch-pass-border);
+  background: var(--pch-pass-bg);
+}
+
+.precheck-stat.pass span,
+.precheck-stat.pass strong,
+.precheck-stat.pass em {
+  color: var(--pch-pass-text);
+}
+
+.precheck-stat[data-active="true"] {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.precheck-skeleton .precheck-stat {
+  border-color: var(--pch-border);
+  background: var(--pch-surface);
+}
+
+.precheck-status-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--pch-border);
+  border-radius: 10px;
+  background: var(--pch-surface);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.precheck-status-line strong {
+  min-width: 0;
+  color: var(--pch-text);
+  font-weight: 600;
+}
+
+.precheck-status-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pch-pass-text);
+}
+
+.precheck-status-line.high {
+  border-color: var(--pch-high-border);
+  background: var(--pch-high-bg);
+}
+
+.precheck-status-line.high strong,
+.precheck-status-line.high .precheck-status-dot {
+  color: var(--pch-high-text);
+}
+
+.precheck-status-line.high .precheck-status-dot {
+  background: var(--pch-high-text);
+}
+
+.precheck-status-line.medium {
+  border-color: var(--pch-medium-border);
+  background: var(--pch-medium-bg);
+}
+
+.precheck-status-line.medium strong {
+  color: var(--pch-medium-text);
+}
+
+.precheck-status-line.medium .precheck-status-dot {
+  background: var(--pch-medium-text);
+}
+
+.precheck-status-line.pass {
+  border-color: var(--pch-pass-border);
+  background: var(--pch-pass-bg);
+}
+
+.precheck-status-line.pass strong {
+  color: var(--pch-pass-text);
+}
+
+.precheck-status-line.pass .precheck-status-dot {
+  background: var(--pch-pass-text);
+}
+
+.precheck-engine {
+  margin: -4px 0 0;
+  color: var(--pch-muted);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.precheck-error {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--pch-high-border);
+  border-radius: 10px;
+  background: var(--pch-high-bg);
+  color: var(--pch-high-text);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.precheck-error span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.precheck-link-btn {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pch-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.precheck-link-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.precheck-pass-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 18px;
+  border: 1px solid var(--pch-pass-border);
+  border-radius: 14px;
+  background: var(--pch-pass-bg);
+  text-align: center;
+}
+
+.precheck-pass-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pch-bg);
+  color: var(--pch-pass-text);
+}
+
+.precheck-pass-empty strong {
+  color: var(--pch-pass-text);
+  font-size: 15px;
+}
+
+.precheck-pass-empty p {
+  margin: 0;
+  color: var(--pch-muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.precheck-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.precheck-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+.precheck-group-head h3 {
+  margin: 0;
+  color: var(--pch-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.precheck-group-head span {
+  flex: none;
+  color: var(--pch-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.precheck-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.precheck-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px;
+  border: 1px solid var(--pch-border);
+  border-left-width: 3px;
+  border-radius: 12px;
+  background: var(--pch-surface);
+}
+
+.precheck-card.high {
+  border-left-color: var(--pch-high-text);
+}
+
+.precheck-card.medium {
+  border-left-color: var(--pch-medium-text);
+}
+
+.precheck-card.is-fixed {
+  border-left-color: var(--pch-pass-text);
+}
+
+.precheck-card-skeleton {
+  border-left-width: 1px;
+}
+
+.precheck-card-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.precheck-level,
+.precheck-category,
+.precheck-source,
+.precheck-fixed-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.precheck-level.high {
+  background: var(--pch-high-bg);
+  color: var(--pch-high-text);
+}
+
+.precheck-level.medium {
+  background: var(--pch-medium-bg);
+  color: var(--pch-medium-text);
+}
+
+.precheck-category {
+  background: var(--pch-bg);
+  color: var(--pch-text);
+  border: 1px solid var(--pch-border);
+  font-weight: 500;
+}
+
+.precheck-source {
+  background: transparent;
+  border: 1px dashed var(--pch-border-strong);
+  color: var(--pch-muted);
+  font-weight: 500;
+}
+
+.precheck-fixed-tag {
+  margin-left: auto;
+  background: var(--pch-pass-bg);
+  color: var(--pch-pass-text);
+}
+
+.precheck-field-line {
+  margin: 0;
+  color: var(--pch-muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.precheck-original,
+.precheck-reason,
+.precheck-suggestion {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.precheck-label {
+  display: inline-block;
+  margin-right: 6px;
+  color: var(--pch-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.precheck-original-text {
+  color: var(--pch-original-text);
+  background: var(--pch-original-bg);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-weight: 500;
+}
+
+.precheck-match {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--pch-mark-bg);
+  color: var(--pch-mark-text);
+  font-weight: 700;
+}
+
+.precheck-reason {
+  color: var(--pch-text);
+}
+
+.precheck-suggestion {
+  color: var(--pch-text);
+}
+
+.precheck-suggestion .precheck-label {
+  color: var(--pch-pass-text);
+}
+
+.precheck-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+}
+
+.precheck-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--pch-btn-border);
+  border-radius: 9px;
+  background: var(--pch-btn-bg);
+  color: var(--pch-btn-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.precheck-btn:hover:not(:disabled) {
+  background: var(--pch-btn-hover);
+  border-color: var(--pch-border-strong);
+}
+
+.precheck-btn:focus-visible,
+.precheck-close:focus-visible,
+.precheck-link-btn:focus-visible {
+  outline: 2px solid var(--pch-text);
+  outline-offset: 2px;
+}
+
+.precheck-btn.primary {
+  border-color: transparent;
+  background: var(--pch-primary-bg);
+  color: var(--pch-primary-text);
+  font-weight: 600;
+}
+
+.precheck-btn.primary:hover:not(:disabled) {
+  background: var(--pch-primary-hover);
+}
+
+.precheck-btn:disabled {
+  border-color: var(--pch-border);
+  background: var(--pch-disabled-bg);
+  color: var(--pch-disabled-text);
+  cursor: not-allowed;
+}
+
+.precheck-foot {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--pch-border);
+  background: var(--pch-bg);
+}
+
+.precheck-foot-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--pch-muted);
+}
+
+.precheck-foot-note.high {
+  color: var(--pch-high-text);
+}
+
+.precheck-foot-note.medium {
+  color: var(--pch-medium-text);
+}
+
+.precheck-foot-note.pass {
+  color: var(--pch-pass-text);
+}
+
+.precheck-foot-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.precheck-foot-actions .precheck-btn {
+  flex: 1 1 140px;
+  min-height: 40px;
+}
+
+@keyframes precheckScrimIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes precheckDrawerIn {
+  from { transform: translateX(24px); opacity: 0.6; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ---------- 忽略原因二次确认弹窗 ---------- */
+dialog.modal-base.confirm-dialog.precheck-ignore-dialog {
+  width: 560px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  border: 1px solid var(--pch-border);
+  border-radius: 16px;
+  background: var(--pch-bg);
+  color: var(--pch-text);
+}
+
+dialog.modal-base.confirm-dialog.precheck-ignore-dialog .confirm-title {
+  color: var(--pch-text);
+}
+
+.precheck-ignore-lead {
+  margin-top: 8px;
+  color: var(--pch-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.precheck-ignore-lead strong {
+  color: var(--pch-high-text);
+}
+
+.precheck-ignore-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 200px;
+  margin: 12px 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.precheck-ignore-list li {
+  padding: 10px 12px;
+  border: 1px solid var(--pch-high-border);
+  border-radius: 10px;
+  background: var(--pch-high-bg);
+}
+
+.precheck-ignore-tag {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: var(--pch-high-text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.precheck-ignore-original {
+  margin: 0;
+  color: var(--pch-original-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.precheck-ignore-reason {
+  margin: 4px 0 0;
+  color: var(--pch-text);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.precheck-ignore-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--pch-text);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.precheck-ignore-field textarea {
+  width: 100%;
+  min-height: 84px;
+  padding: 9px 11px;
+  border: 1px solid var(--pch-border-strong);
+  border-radius: 9px;
+  background: var(--pch-surface);
+  color: var(--pch-text);
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.precheck-ignore-field textarea::placeholder {
+  color: var(--pch-muted);
+  opacity: 1;
+}
+
+.precheck-ignore-field textarea:focus {
+  outline: none;
+  border-color: var(--pch-text);
+}
+
+.precheck-ignore-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.precheck-ignore-actions .confirm-btn {
+  border-radius: 9px;
+}
+
+.precheck-ignore-actions .confirm-btn:not(.primary) {
+  border: 1px solid var(--pch-btn-border);
+  background: var(--pch-btn-bg);
+  color: var(--pch-btn-text);
+}
+
+.precheck-ignore-actions .confirm-btn.primary {
+  background: var(--pch-primary-bg);
+  color: var(--pch-primary-text);
+}
+
+.precheck-ignore-actions .confirm-btn.primary:hover:not(:disabled) {
+  background: var(--pch-primary-hover);
+}
+
+.precheck-ignore-actions .confirm-btn:disabled {
+  background: var(--pch-disabled-bg);
+  color: var(--pch-disabled-text);
+  opacity: 1;
+}
+
+/* ---------- 待核实项确认与正文定位高亮 ---------- */
+.verification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+  padding-left: 0 !important;
+  list-style: none;
+}
+
+.verification-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-panel);
+  color: var(--text-2);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.verification-item.verified {
+  border-color: color-mix(in srgb, #059669 42%, var(--line));
+  background: color-mix(in srgb, #059669 10%, var(--bg-panel));
+}
+
+.verification-text {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+}
+
+.verification-badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.verification-badge.verified {
+  background: rgba(5, 150, 105, 0.16);
+  color: #6ee7b7;
+}
+
+.verification-confirm-btn {
+  flex: none;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg-raised);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.verification-confirm-btn:hover:not(:disabled) {
+  background: var(--bg-pill-hover);
+}
+
+.verification-confirm-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.plan-editor [data-precheck-anchor].precheck-flash,
+.verification-item.precheck-flash {
+  animation: precheckFlash 1.7s ease both;
+}
+
+@keyframes precheckFlash {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(217, 119, 6, 0);
+    outline-color: rgba(217, 119, 6, 0);
+  }
+  12%, 55% {
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.32);
+    outline: 2px solid #d97706;
+    outline-offset: 1px;
+    border-color: #d97706;
+  }
+}
+
+/* ---------- 审核详情：提交前自检摘要 ---------- */
+.rvd-precheck {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--pch-border);
+  border-radius: 12px;
+  background: var(--pch-bg);
+  color: var(--pch-text);
+}
+
+.rvd-precheck-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rvd-precheck-kicker {
+  display: block;
+  color: var(--pch-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.rvd-precheck-head h3 {
+  margin: 4px 0 0;
+  color: var(--pch-text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.rvd-precheck-head p {
+  margin: 4px 0 0;
+  color: var(--pch-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rvd-precheck-status {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rvd-precheck-status.high {
+  border-color: var(--pch-high-border);
+  background: var(--pch-high-bg);
+  color: var(--pch-high-text);
+}
+
+.rvd-precheck-status.medium {
+  border-color: var(--pch-medium-border);
+  background: var(--pch-medium-bg);
+  color: var(--pch-medium-text);
+}
+
+.rvd-precheck-status.pass {
+  border-color: var(--pch-pass-border);
+  background: var(--pch-pass-bg);
+  color: var(--pch-pass-text);
+}
+
+.rvd-precheck-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rvd-precheck-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--pch-border);
+  border-radius: 10px;
+  background: var(--pch-surface);
+}
+
+.rvd-precheck-stat span {
+  color: var(--pch-muted);
+  font-size: 12px;
+}
+
+.rvd-precheck-stat strong {
+  font-size: 16px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.rvd-precheck-stat.high strong {
+  color: var(--pch-high-text);
+}
+
+.rvd-precheck-stat.medium strong {
+  color: var(--pch-medium-text);
+}
+
+.rvd-precheck-stat.pass strong {
+  color: var(--pch-pass-text);
+}
+
+.rvd-precheck-ignored {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--pch-high-border);
+  border-radius: 10px;
+  background: var(--pch-high-bg);
+}
+
+.rvd-precheck-ignored > strong {
+  color: var(--pch-high-text);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.rvd-precheck-ignore-reason {
+  margin: 0;
+  color: var(--pch-text);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.rvd-precheck-ignored ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rvd-precheck-ignored li {
+  padding: 8px 10px;
+  border: 1px solid var(--pch-high-border);
+  border-radius: 8px;
+  background: var(--pch-bg);
+}
+
+.rvd-precheck-tag {
+  display: inline-block;
+  margin-bottom: 3px;
+  color: var(--pch-high-text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.rvd-precheck-original {
+  margin: 0;
+  color: var(--pch-original-text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.rvd-precheck-reason {
+  margin: 3px 0 0;
+  color: var(--pch-text);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.rvd-precheck-ok {
+  margin: 0;
+  color: var(--pch-pass-text);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.rvd-precheck-engine {
+  margin: 0;
+  color: var(--pch-muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 760px) {
+  .precheck-head {
+    padding: 16px;
+  }
+
+  .precheck-body {
+    padding: 14px;
+  }
+
+  .precheck-foot {
+    padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .precheck-stat {
+    padding: 10px;
+  }
+
+  .precheck-stat strong {
+    font-size: 21px;
+  }
+
+  .precheck-card-actions .precheck-btn {
+    flex: 1 1 130px;
+    min-height: 40px;
+  }
+
+  .precheck-foot-actions .precheck-btn {
+    min-height: 44px;
+  }
+
+  .precheck-close {
+    width: 40px;
+    height: 40px;
+  }
+
+  .verification-confirm-btn {
+    min-height: 38px;
+  }
+
+  .rvd-precheck-head {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .rvd-precheck-stats {
+    gap: 6px;
+  }
+
+  .rvd-precheck-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+
+@media (max-width: 520px) {
+  .precheck-drawer {
+    width: 100vw;
+    border-left: 0;
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .precheck-drawer,
+  .precheck-scrim {
+    animation: none;
+  }
+
+  .plan-editor [data-precheck-anchor].precheck-flash,
+  .verification-item.precheck-flash {
+    animation-duration: 0.01ms;
+    outline: 2px solid #d97706;
+    outline-offset: 1px;
+  }
+}

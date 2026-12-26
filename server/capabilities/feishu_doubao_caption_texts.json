@@ -1,0 +1,34 @@
+{
+  "id": "feishu_doubao_caption_texts",
+  "pluginKey": "@official-plugins/ai-text-to-json",
+  "pluginVersion": "1.0.26",
+  "name": "飞书豆包字幕优化",
+  "description": "使用飞书内置豆包大模型，将对白文本改写成单行短字幕，每条不超过12个汉字、无标点空格换行，输出与输入条数和顺序一致的字符串数组。",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "完整系统提示词与待优化对白数组，运行时整体传入"
+      }
+    },
+    "required": [
+      "text"
+    ]
+  },
+  "formValue": {
+    "prompt": "{{input.text}}",
+    "jsonStructure": [
+      {
+        "name": "texts",
+        "paramDescription": "优化后的字幕文本数组，与输入条数和顺序严格一致；每条为单行短字幕，不超过12个汉字，不含标点、空格和换行符",
+        "paramType": "Array"
+      }
+    ],
+    "modelID": "2015",
+    "modelParams": {
+      "maxTokens": 1200,
+      "temperature": 0.1
+    }
+  }
+}

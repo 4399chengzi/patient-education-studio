@@ -1,0 +1,705 @@
+/* STEP 01 三套策略卡片：患者问题 / 核心信息覆盖 / GEO 关联 / 证据支持 / 医学边界 */
+.chat-scroll.has-workflow-stepper .workflow-step-card .strategy-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .strategy-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--wf-border-soft);
+  border-radius: 12px;
+  background: var(--wf-soft);
+  color: var(--wf-ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .strategy-metric:hover {
+  border-color: var(--wf-border-hover);
+  background: var(--wf-soft-2);
+  transform: translateY(-1px);
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .strategy-metric.is-wide {
+  grid-column: 1 / -1;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .strategy-metric-label {
+  color: var(--wf-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .strategy-metric-value {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--wf-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .strategy-metric small {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--wf-muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .strategy-metric.is-question .strategy-metric-value {
+  font-size: 14px;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .strategy-trace-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .strategy-trace-lines p {
+  margin: 0;
+  color: var(--wf-body);
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.chat-scroll.has-workflow-stepper .workflow-step-card .strategy-trace-lines span {
+  margin-right: 6px;
+  color: var(--wf-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* 策略关联详情弹窗 */
+dialog.strategy-detail-dialog {
+  width: min(920px, calc(100vw - 32px));
+  max-width: min(920px, calc(100vw - 32px));
+  max-height: min(82dvh, 760px);
+  overflow: auto;
+  border-radius: 18px;
+}
+
+.strategy-detail-dialog .strategy-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #F9FAFB;
+}
+
+.strategy-detail-dialog .strategy-detail-note,
+.strategy-detail-dialog .strategy-detail-empty,
+.strategy-detail-dialog .strategy-detail-foot {
+  margin: 0;
+  color: #9CA3AF;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.strategy-detail-dialog .strategy-detail-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.strategy-detail-dialog .strategy-detail-warn {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-radius: 10px;
+  background: rgba(217, 119, 6, 0.14);
+  color: #FCD34D;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.strategy-detail-dialog .strategy-coverage-list,
+.strategy-detail-dialog .strategy-question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.strategy-detail-dialog .strategy-coverage-item,
+.strategy-detail-dialog .strategy-question-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: #232326;
+}
+
+.strategy-detail-dialog .strategy-coverage-item.is-uncovered {
+  border-color: rgba(251, 191, 36, 0.32);
+}
+
+.strategy-detail-dialog .strategy-coverage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.strategy-detail-dialog .strategy-detail-code {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #F9FAFB;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.strategy-detail-dialog .strategy-detail-priority {
+  color: #9CA3AF;
+  font-size: 11.5px;
+}
+
+.strategy-detail-dialog .strategy-coverage-status {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.strategy-detail-dialog .strategy-coverage-status.is-ok {
+  background: rgba(5, 150, 105, 0.2);
+  color: #34D399;
+}
+
+.strategy-detail-dialog .strategy-coverage-status.is-warn {
+  background: rgba(217, 119, 6, 0.18);
+  color: #FBBF24;
+}
+
+.strategy-detail-dialog .strategy-detail-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.strategy-detail-dialog .strategy-detail-field span {
+  color: #9CA3AF;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.strategy-detail-dialog .strategy-detail-field p {
+  margin: 0;
+  color: #E5E7EB;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.strategy-detail-dialog .strategy-detail-linked {
+  margin: 0;
+  color: #93C5FD;
+  font-size: 11.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.strategy-detail-dialog .strategy-question-trace {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: #1E1E20;
+}
+
+.strategy-detail-dialog .strategy-question-trace > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.strategy-detail-dialog .strategy-question-trace span {
+  color: #9CA3AF;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.strategy-detail-dialog .strategy-question-trace p {
+  margin: 0;
+  color: #E5E7EB;
+  font-size: 12.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.strategy-detail-dialog .strategy-question-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.strategy-detail-dialog .strategy-question-text {
+  color: #F9FAFB;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.strategy-detail-dialog .strategy-question-source {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.strategy-detail-dialog .strategy-question-source.is-geo {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93C5FD;
+}
+
+.strategy-detail-dialog .strategy-question-source.is-manual {
+  background: rgba(255, 255, 255, 0.1);
+  color: #D1D5DB;
+}
+
+.strategy-detail-dialog .strategy-question-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: #9CA3AF;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.strategy-detail-dialog .strategy-question-insight {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.strategy-detail-dialog .strategy-question-insight > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.strategy-detail-dialog .strategy-question-insight dt {
+  color: #9CA3AF;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.strategy-detail-dialog .strategy-question-insight dd {
+  margin: 0;
+  color: #E5E7EB;
+  font-size: 12.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+[data-theme="light"] .strategy-detail-dialog .strategy-detail-body {
+  color: #111112;
+}
+
+[data-theme="light"] .strategy-detail-dialog .strategy-detail-note,
+[data-theme="light"] .strategy-detail-dialog .strategy-detail-empty,
+[data-theme="light"] .strategy-detail-dialog .strategy-detail-foot,
+[data-theme="light"] .strategy-detail-dialog .strategy-detail-priority,
+[data-theme="light"] .strategy-detail-dialog .strategy-question-meta {
+  color: #686C72;
+}
+
+[data-theme="light"] .strategy-detail-dialog .strategy-detail-foot {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .strategy-detail-dialog .strategy-coverage-item,
+[data-theme="light"] .strategy-detail-dialog .strategy-question-item {
+  border-color: rgba(0, 0, 0, 0.08);
+  background: #F7F7F8;
+}
+
+[data-theme="light"] .strategy-detail-dialog .strategy-coverage-item.is-uncovered {
+  border-color: rgba(180, 83, 9, 0.35);
+}
+
+[data-theme="light"] .strategy-detail-dialog .strategy-detail-code {
+  background: #111112;
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .strategy-detail-dialog .strategy-detail-field span,
+[data-theme="light"] .strategy-detail-dialog .strategy-question-trace span,
+[data-theme="light"] .strategy-detail-dialog .strategy-question-insight dt {
+  color: #686C72;
+}
+
+[data-theme="light"] .strategy-detail-dialog .strategy-detail-field p,
+[data-theme="light"] .strategy-detail-dialog .strategy-question-trace p,
+[data-theme="light"] .strategy-detail-dialog .strategy-question-insight dd {
+  color: #292A2D;
+}
+
+[data-theme="light"] .strategy-detail-dialog .strategy-question-text {
+  color: #111112;
+}
+
+[data-theme="light"] .strategy-detail-dialog .strategy-question-trace {
+  border-color: rgba(0, 0, 0, 0.08);
+  background: #F7F7F8;
+}
+
+[data-theme="light"] .strategy-detail-dialog .strategy-question-insight {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .strategy-detail-dialog .strategy-detail-warn {
+  border-color: rgba(180, 83, 9, 0.3);
+  background: #FFFBEB;
+  color: #92400E;
+}
+
+[data-theme="light"] .strategy-detail-dialog .strategy-coverage-status.is-ok {
+  background: #ECFDF5;
+  color: #047857;
+}
+
+[data-theme="light"] .strategy-detail-dialog .strategy-coverage-status.is-warn {
+  background: #FFFBEB;
+  color: #B45309;
+}
+
+[data-theme="light"] .strategy-detail-dialog .strategy-question-source.is-geo {
+  background: #EFF6FF;
+  color: #1D4ED8;
+}
+
+[data-theme="light"] .strategy-detail-dialog .strategy-question-source.is-manual {
+  background: #F3F4F5;
+  color: #55595F;
+}
+
+@media (max-width: 760px) {
+  .chat-scroll.has-workflow-stepper .workflow-step-card .strategy-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .strategy-detail-dialog .strategy-question-trace,
+  .strategy-detail-dialog .strategy-question-insight {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .strategy-detail-dialog .strategy-question-head {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+/* ============================================================
+   桌面策略对比（>760px）：指标改轻量分隔行 + 容器宽度自适应
+   ============================================================ */
+@media (min-width: 761px) {
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace {
+    container-type: inline-size;
+    container-name: strategy-panel;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-options {
+    min-width: 0;
+    max-width: 100%;
+    gap: 14px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card {
+    min-width: 0;
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card:hover {
+    transform: none;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card.selected {
+    padding: 17px 15px;
+    border-radius: 16px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card-top {
+    min-height: 22px;
+    margin-bottom: 10px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card h3 {
+    overflow-wrap: anywhere;
+    font-size: 16px;
+    line-height: 1.38;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-tagline {
+    min-height: 0;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-quote {
+    margin-top: 12px;
+    padding: 10px 12px 10px 13px;
+    border-radius: 0 10px 10px 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-width: 0;
+    max-width: 100%;
+    margin-top: 12px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric,
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric.is-wide {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr);
+    column-gap: 8px;
+    row-gap: 1px;
+    align-items: start;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 7px 2px;
+    border: 0;
+    border-top: 1px solid var(--wf-divider);
+    border-radius: 0;
+    background: transparent;
+    color: var(--wf-ink);
+    text-align: left;
+    cursor: pointer;
+    transform: none;
+    transition: background-color 0.16s ease;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric:hover {
+    border-color: var(--wf-divider);
+    border-radius: 6px;
+    background: var(--wf-soft);
+    transform: none;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric:focus-visible {
+    outline: 2px solid var(--wf-focus);
+    outline-offset: -2px;
+    border-radius: 6px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric-label {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    padding-top: 1px;
+    color: var(--wf-muted);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric-value,
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric.is-question .strategy-metric-value {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    color: var(--wf-ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    -webkit-line-clamp: 2;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric small {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    color: var(--wf-muted);
+    font-size: 11px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    -webkit-line-clamp: 2;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-trace-lines {
+    margin-top: 8px;
+    gap: 3px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-fields {
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-field-label {
+    margin-bottom: 4px;
+    font-size: 11px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-field p {
+    font-size: 13px;
+    line-height: 1.62;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card-bottom {
+    gap: 8px;
+    padding-top: 14px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-best-for {
+    font-size: 12px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-evidence-link {
+    font-size: 12px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-evidence-link:focus-visible {
+    outline: 2px solid var(--wf-focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-choose-btn {
+    height: 38px;
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 12.5px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-choose-btn:focus-visible {
+    outline: 2px solid var(--wf-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* 容器实际宽度 ≤720px：单列排布三张主卡，不产生横向滚动 */
+@container strategy-panel (max-width: 720px) {
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card {
+    padding: 20px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card.selected {
+    padding: 19px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric,
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric.is-wide {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+}
+
+/* 721–920px 三列紧凑模式：保持三卡并排，收敛间距与字号 */
+@container strategy-panel (min-width: 721px) and (max-width: 920px) {
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card {
+    padding: 14px 12px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card.selected {
+    padding: 13px 11px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-card h3 {
+    font-size: 15px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-quote {
+    padding: 9px 10px 9px 11px;
+    font-size: 13px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric,
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric.is-wide {
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: 6px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric-label {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric-value,
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric.is-question .strategy-metric-value {
+    font-size: 12px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-metric small {
+    font-size: 10.5px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-field p {
+    font-size: 12.5px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card.strategy-workspace .strategy-choose-btn {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}

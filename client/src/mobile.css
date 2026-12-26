@@ -1,0 +1,38 @@
+/* 移动端适配基线：≤760px 的全局通用规则。
+   模块样式写在 mobile-home.css / mobile-flow.css，本文件只放跨模块通用项。 */
+
+@media (max-width: 760px) {
+  /* 触控目标：可点击控件高度不小于 40px；纯图标按钮宽高都不小于 40px */
+  button,
+  [role="button"] {
+    min-height: 40px;
+  }
+
+  .icon-btn,
+  .mh-btn,
+  .tabbar button,
+  .thread-more,
+  .threads-add,
+  .rename-btn,
+  .library-delete {
+    min-width: 40px;
+  }
+
+  /* 底部 Tab 的尺寸与位置统一在 mobile-home.css 定义，此处只保证按钮可点区域 */
+  .tabbar button {
+    min-width: 44px;
+  }
+
+  /* 媒体不撑破容器 */
+  img,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  .main-page,
+  .main-chat {
+    max-width: 100%;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "feishu_doubao_text_generate",
+  "pluginKey": "@official-plugins/ai-text-generate",
+  "pluginVersion": "1.0.21",
+  "name": "飞书内置豆包文本生成",
+  "description": "使用飞书内置豆包大模型完成通用文本生成、改写、字幕断句与优化等任务",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "description": "运行时传入的完整提示词文本"
+      }
+    },
+    "required": [
+      "prompt"
+    ]
+  },
+  "formValue": {
+    "modelID": "2015",
+    "modelParams": {
+      "maxTokens": 4096,
+      "temperature": 0.2
+    },
+    "prompt": "{{input.prompt}}"
+  }
+}

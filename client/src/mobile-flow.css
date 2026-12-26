@@ -1,0 +1,708 @@
+/* 移动端适配：conversation.tsx 与 panels.tsx（六阶段工作区、审核、开发管理）。≤760px */
+
+@media (max-width: 760px) {
+  /* ================= 1. 触控目标：可点控件高度 ≥40px =================
+     mobile.css 的 button 基线会被 .plan-edit-toggle / .stage-regenerate 等
+     显式 height 覆盖或压缩，这里按具体类补齐。 */
+  .strategy-workspace button,
+  .script-workspace button,
+  .storyboard-workspace button,
+  .stage-actions button,
+  .stage-actions a,
+  .plan-editor-actions button,
+  .stage-run,
+  .run-ref,
+  .auto-run-resume,
+  .owner-review-actions .btn,
+  .rw-page button,
+  .rw-page .btn,
+  .adm-page button,
+  .adm-page .btn,
+  .main-asset-download {
+    min-height: 44px;
+  }
+
+  .plan-edit-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+  }
+
+  .strategy-workspace .stage-regenerate,
+  .stage-actions button,
+  .stage-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 输入类控件同样按 40px 触控高度，字号放大到可读尺寸 */
+  .plan-editor input,
+  .plan-editor textarea,
+  .rw-page input:not([type="checkbox"]),
+  .rw-page select,
+  .rw-page textarea,
+  .adm-page select,
+  .edit-controls input,
+  .edit-controls select {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .script-direction textarea,
+  .plan-editor textarea {
+    font-size: 14px;
+  }
+
+  /* ================= 2. 六阶段工作区：窄屏单列、不溢出、长文换行 ================= */
+  .strategy-workspace,
+  .script-workspace,
+  .storyboard-workspace {
+    min-width: 0;
+    max-width: 100%;
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .chat-inner > .strategy-workspace,
+  .chat-inner > .script-workspace,
+  .chat-inner > .storyboard-workspace,
+  .chat-inner > .owner-review-card,
+  .chat-inner > .process-ledger {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .strategy-head-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .strategy-head h2 {
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  .strategy-head p {
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+
+  /* 策略卡片、剧本风格、分镜时长、生图/视频卡片统一单列，避免挤压 */
+  .strategy-options,
+  .script-style-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage-grid,
+  .stage-grid.videos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .duration-picker {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .duration-picker button {
+    padding: 10px 4px;
+  }
+
+  /* 长提示词、证据、剧本正文一律换行，不撑破容器 */
+  .stage-prompt,
+  .stage-prompt span,
+  .stage-note,
+  .strategy-card dd,
+  .strategy-card li,
+  .evidence-list cite,
+  .script-summary p,
+  .scene-body p,
+  .scene-narration,
+  .scene-refs span,
+  .shot-prompts section p,
+  .shot-purpose,
+  .shot-evidence,
+  .strategy-source-note p,
+  .step-notice,
+  .stage-empty {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .stage-card figcaption {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.5;
+  }
+
+  .stage-media,
+  .stage-media img,
+  .stage-media video,
+  .stage-film,
+  .film-preview video,
+  .run-film,
+  .run-film video,
+  .run-ref img,
+  .stage-blank {
+    max-width: 100%;
+  }
+
+  .stage-film {
+    max-height: 58vh;
+  }
+
+  .stage-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .run-ref {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .run-ref span {
+    min-width: 0;
+  }
+
+  .run-ref em {
+    white-space: normal;
+  }
+
+  .strategy-card > button,
+  .stage-regenerate {
+    width: 100%;
+  }
+
+  .stage-regenerate {
+    width: 100%;
+    margin: 0 0 10px;
+  }
+
+  .strategy-generate,
+  .script-generate,
+  .storyboard-generate {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .auto-run-strip {
+    flex-wrap: wrap;
+  }
+
+  .auto-run-resume {
+    margin-left: 0;
+  }
+
+  /* ================= 3. 成片审核（.rw-page）单列可操作 ================= */
+  .rw-page {
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .rw-tabs {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .rw-tabs button {
+    flex: 1 1 auto;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .rw-split {
+    gap: 12px;
+  }
+
+  .rw-detail-head,
+  .rw-card-head,
+  .rw-review-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .rw-detail-card,
+  .rw-card {
+    padding: 14px;
+  }
+
+  .rw-meta {
+    gap: 4px 10px;
+  }
+
+  .rw-script {
+    max-height: none;
+  }
+
+  .rw-reviewer {
+    flex-wrap: wrap;
+  }
+
+  .review-form {
+    padding: 14px 0 0;
+  }
+
+  .review-checklist {
+    padding: 12px 12px 8px;
+  }
+
+  .review-checklist label {
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 0;
+    line-height: 1.55;
+  }
+
+  .review-checklist input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 0;
+  }
+
+  /* 决定 / 时间点 / 意见：窄屏单列 */
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+  }
+
+  .form-grid .span2 {
+    grid-column: 1;
+  }
+
+  .review-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .review-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .rw-record-list > li {
+    gap: 10px;
+  }
+
+  .rw-record-list > li .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .film-preview {
+    padding: 0;
+  }
+
+  /* 我的审核结果：卡片与操作单列满宽 */
+  .rw-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rw-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* 作品内的审核状态卡 */
+  .owner-review-card {
+    padding: 14px;
+  }
+
+  .owner-review-card header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .owner-review-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .owner-review-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .owner-review-body p,
+  .owner-review-meta {
+    overflow-wrap: anywhere;
+  }
+
+  /* ================= 4. 开发管理（.adm-*）可读、可点、表格横向滚动 ================= */
+  .adm-layout {
+    gap: 12px;
+    min-width: 0;
+  }
+
+  /* 分区导航改为可横向滑动的胶囊标签，避免整页横向滚动 */
+  .adm-nav {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .adm-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .adm-nav button {
+    flex: 0 0 auto;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    white-space: nowrap;
+  }
+
+  .adm-nav button > span {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .adm-nav button em {
+    display: none;
+  }
+
+  .adm-content {
+    min-width: 0;
+  }
+
+  .panel-head {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* 表格：外层容器横向滚动，列宽固定，文字不竖排、不被裁切 */
+  .adm-page .table-wrap,
+  .rw-page .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .adm-page .project-table {
+    min-width: 680px;
+  }
+
+  .adm-page .project-table th,
+  .adm-page .project-table td {
+    padding: 10px 12px;
+    white-space: normal;
+    vertical-align: top;
+  }
+
+  .adm-page .project-table th {
+    white-space: nowrap;
+  }
+
+  /* style.css 在 ≤767px 隐藏了第 4 列，管理端会丢状态信息，这里恢复 */
+  .adm-page .project-table td:nth-child(4),
+  .adm-page .project-table th:nth-child(4) {
+    display: table-cell;
+  }
+
+  .adm-page .project-table .muted,
+  .adm-page .project-table .adm-sub,
+  .adm-page .project-table .adm-task {
+    overflow-wrap: anywhere;
+  }
+
+  .adm-page .adm-select {
+    display: block;
+    min-width: 132px;
+  }
+
+  .adm-page .adm-select select {
+    width: 100%;
+  }
+
+  .adm-page .adm-row-actions {
+    gap: 8px;
+  }
+
+  .adm-runtime {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .adm-assign-list > li {
+    gap: 10px;
+  }
+
+  .adm-assign-list .adm-row-actions {
+    justify-content: flex-start;
+  }
+
+  /* ================= 5. 归档旁聊回答 / 成片下载等长内容换行 ================= */
+  .msg-archive-answer {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .msg-archive-answer > img,
+  .msg-archive-answer > video {
+    width: 100%;
+    max-width: 100%;
+    max-height: 52vh;
+  }
+
+  .msg-archive-answer .msg-text,
+  .msg-archive-answer p,
+  .msg-bubble {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    white-space: pre-wrap;
+  }
+
+  .main-asset-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    overflow-wrap: anywhere;
+  }
+
+  .run-film-info {
+    left: 10px;
+    right: 10px;
+    max-width: calc(100% - 20px);
+    flex-wrap: wrap;
+    line-height: 1.4;
+  }
+
+  .run-film-info strong,
+  .run-film-info span {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* 主聊天输入框：移动端保持 40px 触控目标，胶囊几何不变（加号/按钮仍绝对定位在两侧） */
+@media (max-width: 760px) {
+  .main-composer-field {
+    min-height: 40px;
+    padding-left: 44px;
+    padding-right: 88px;
+  }
+
+  .main-composer .main-upload-trigger,
+  .main-composer .main-send {
+    width: 40px;
+    height: 40px;
+  }
+
+  .main-composer-actions {
+    width: 40px;
+    height: 40px;
+  }
+
+  .main-composer .main-voice {
+    width: 40px;
+    height: 40px;
+  }
+
+  .main-composer-field[data-shifted="true"] .main-voice {
+    transform: translateX(-44px);
+  }
+
+  .main-composer-field[data-recording="true"] .main-voice {
+    transform: translateX(0);
+  }
+
+  .main-voice-cancel {
+    width: 40px;
+    height: 40px;
+    transform: translateX(-44px);
+  }
+
+  .main-voice-cancel:active {
+    transform: translateX(-44px) scale(.92);
+  }
+
+  .main-recording-time {
+    height: 40px;
+    transform: translateX(-88px);
+  }
+
+  .main-composer-field[data-recording="true"] {
+    padding-right: 136px;
+  }
+}
+
+/* ================= 工作流吸顶步骤条与折叠卡片（≤760px） ================= */
+@media (max-width: 760px) {
+  /* 详情页底部没有全局 Tab：内容只需让开一次安全区与平台浮标，不为不可见控件留空洞 */
+  .workspace[data-mview="workflow"] .chat-inner {
+    padding-bottom: max(calc(24px + var(--m-safe, env(safe-area-inset-bottom, 0px))), calc(var(--m-float-clear, 0px) + 12px));
+  }
+
+  .workspace[data-mview="chat"] .main-assistant-inner {
+    padding-bottom: 12px;
+  }
+
+  .chat-scroll.has-workflow-stepper > .chat-inner {
+    padding-top: 12px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-stepper-inner {
+    padding: 8px 12px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-stepper {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-stepper-list {
+    flex: 1 1 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-stepper-item {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-stepper-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 4px 0;
+    gap: 4px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-stepper-label {
+    font-size: 10px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-stepper-connector {
+    display: none;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-stepper-side {
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-stepper-count {
+    font-size: 10px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-collapse-all {
+    margin-left: 0;
+    min-height: 40px;
+    padding: 0 8px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-card {
+    scroll-margin-top: 132px;
+  }
+
+  .workflow-step-card.is-collapsed {
+    height: 56px;
+    min-height: 56px;
+    margin: 8px 0;
+    padding: 0;
+  }
+
+  .workflow-step-summary {
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  .workflow-step-summary-number {
+    display: none;
+  }
+
+  .workflow-step-summary-title {
+    max-width: 76px;
+    font-size: 13px;
+  }
+
+  .workflow-step-summary-text {
+    font-size: 12px;
+  }
+
+  .chat-scroll.has-workflow-stepper .workflow-step-toggle {
+    min-height: 40px;
+    padding: 0 8px;
+  }
+
+  .workflow-step-head-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* ========== QA 修复：人物参考图弹窗、管理按钮触控区 ========== */
+@media (max-width: 760px) {
+  .character-ref-body { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .character-ref-stage { aspect-ratio: auto; height: min(300px, 36dvh); min-height: 220px; max-height: 300px; }
+  .character-ref-fallback { min-height: 220px; padding: 16px; }
+  .character-ref-actions .btn { min-height: 44px; }
+  .adm-page .project-table .adm-row-actions .btn { min-height: 40px; padding: 0 12px; }
+  .adm-page .adm-select select { height: 42px; }
+  .adm-page .panel-head h2 { white-space: normal; }
+  .run-ref-retry { min-height: 40px; padding: 0 12px; }
+  .precheck-head { padding: 14px 16px; }
+  .precheck-head h2 { font-size: 18px; }
+  .precheck-body { padding: 12px 14px 16px; gap: 12px; }
+  .precheck-foot { padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); }
+  .precheck-stats { gap: 6px; }
+  .precheck-stat { padding: 9px 8px; }
+  .precheck-stat strong { font-size: 20px; }
+  .precheck-card { padding: 11px; }
+  .precheck-card-actions .precheck-btn { min-height: 42px; }
+  .precheck-foot-actions .precheck-btn { min-height: 44px; }
+  .precheck-ignore-dialog .confirm-actions .confirm-btn { min-height: 44px; }
+  .chat-scroll.has-workflow-stepper .workflow-step-card .muse-cinema-controls-row button {
+    width: 40px;
+    height: 40px;
+  }
+  .verification-item { flex-direction: column; align-items: stretch; }
+  .verification-confirm-btn { width: 100%; min-height: 40px; }
+  .rvd-precheck { padding: 12px; }
+  .rvd-precheck-head h3 { font-size: 14px; }
+}
+
+/* 开发者管理：访问报告概览（移动端） */
+@media (max-width: 760px) {
+  .adm-page .adm-report { gap: 14px; padding: 14px; }
+  .adm-page .adm-report-head { flex-direction: column; gap: 8px; }
+  .adm-page .adm-report-meta { align-items: flex-start; white-space: normal; }
+  .adm-page .adm-report-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .adm-page .adm-kpi { padding: 12px; }
+  .adm-page .adm-kpi strong { font-size: 24px; }
+  .adm-page .adm-report-card { padding: 14px; }
+  .adm-page .adm-report-card-head { flex-wrap: wrap; gap: 4px 10px; }
+  .adm-page .adm-report-card-head span { text-align: left; }
+}
+
+/* 移动端输入框降低 backdrop blur 半径，减少低端机滚动掉帧 */
+@media (max-width: 760px) {
+  .main-composer,
+  html[data-theme="light"] .app-shell .main-composer {
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
